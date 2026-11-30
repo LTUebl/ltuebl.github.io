@@ -105,23 +105,19 @@ function renderPosters(posters) {
   
   container.innerHTML = posters.map(p => `
     <article class="poster-card" data-category="${p.category}" data-id="${p.id}">
-      <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="poster-thumbnail-wrap" style="background:#FFFFFF; display:block;">
-        <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" style="background:#FFFFFF; object-fit:contain;" onerror="this.src='EBL_Research.png'">
-      </a>
+      <div class="poster-thumbnail-wrap" style="background:#FFFFFF;">
+        <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="poster-thumb-link" style="display:block; width:100%; height:100%;">
+          <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" style="background:#FFFFFF; object-fit:contain;" onerror="this.src='EBL_Research.png'">
+        </a>
+        <a href="${p.pdf}" download class="poster-download-overlay" title="Download Poster PDF">
+          <i class="bi bi-download"></i> Download PDF
+        </a>
+      </div>
       <div class="poster-content">
         <h3 class="poster-title">${p.title}</h3>
         <p class="poster-authors"><i class="bi bi-people"></i> ${p.authors}</p>
         <p class="poster-venue"><i class="bi bi-geo-alt"></i> ${p.venue}${p.year ? ` &middot; ${p.year}` : ''}</p>
         <p class="poster-desc">${p.description}</p>
-        
-        <div class="poster-footer">
-          <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            <i class="bi bi-file-earmark-pdf"></i> View PDF
-          </a>
-          <a href="${p.pdf}" download class="btn btn-primary btn-sm" title="Download Poster PDF">
-            <i class="bi bi-download"></i> Download PDF
-          </a>
-        </div>
       </div>
     </article>
   `).join('');

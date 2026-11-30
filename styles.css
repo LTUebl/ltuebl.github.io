@@ -1504,17 +1504,33 @@ a:hover {
   background: #FFFFFF;
 }
 
-.poster-card[data-id="poster-02"] .poster-thumbnail-wrap {
-  height: 420px;
-}
-
-.poster-card[data-id="poster-02"] .poster-thumbnail-wrap img {
-  object-fit: contain;
-  object-position: center;
-}
-
 .poster-card:hover .poster-thumbnail-wrap img {
   transform: scale(1.04);
+}
+
+.poster-download-overlay {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0, 45, 98, 0.92);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.poster-download-overlay:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  transform: translateY(-1px);
 }
 
 .poster-hover-overlay {
@@ -1680,7 +1696,8 @@ a:hover {
 .facility-features li {
   font-size: 0.86rem;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  line-height: 1.5;
   gap: 10px;
   color: var(--text-main);
 }
@@ -1688,6 +1705,8 @@ a:hover {
 .facility-features li i {
   color: var(--primary);
   font-size: 0.95rem;
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 /* Publications Section */
