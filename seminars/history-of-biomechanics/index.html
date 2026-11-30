@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brief History of Human Biomechanics Measurements — Interactive Companion Player | LTU Experimental Biomechanics Lab</title>
+  <style>
+    :root {
+      --bg-deep: #060b16;
+      --bg-panel: #0d1629;
+      --bg-card: #121f38;
+      --bg-card-hover: #192b4d;
+      --bg-card-active: #173260;
+      --ltu-blue: #0055a5;
+      --ltu-cyan: #38bdf8;
+      --ltu-teal: #2dd4bf;
+      --ltu-gold: #f59e0b;
+      --ltu-purple: #a855f7;
+      --ltu-emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-active: rgba(56, 189, 248, 0.85);
+      --shadow-glow: 0 0 25px rgba(56, 189, 248, 0.28);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 0%, #0f2447 0%, var(--bg-deep) 55%, #04070f 100%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Laboratory Header */
+    .lab-header {
+      background: linear-gradient(90deg, rgba(8, 18, 38, 0.96) 0%, rgba(13, 29, 59, 0.96) 50%, rgba(8, 18, 38, 0.96) 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lab-crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #003e7e 0%, #0284c7 65%, #38bdf8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .lab-crest svg {
+      width: 30px;
+      height: 30px;
+      stroke: #ffffff;
+    }
+
+    .title-block h1 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .title-block h1 .badge-30s {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #fbbf24;
+    }
+
+    .subtitle-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 0.18rem;
+    }
+
+    .subtitle-row .author-highlight {
+      color: var(--ltu-cyan);
+      font-weight: 700;
+    }
+
+    .subtitle-row .sep {
+      color: rgba(148, 163, 184, 0.45);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(25, 43, 77, 0.85);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 0.52rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn:hover {
+      background: rgba(37, 65, 112, 0.95);
+      border-color: var(--ltu-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.28) 100%);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fde68a;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.35) 0%, rgba(217, 119, 6, 0.45) 100%);
+      border-color: #fbbf24;
+    }
+
+    /* Prominent Version 2 Audio/Visual Mode Toggle Switch */
+    .v2-version-bar {
+      background: linear-gradient(90deg, rgba(12, 24, 48, 0.95) 0%, rgba(18, 36, 68, 0.95) 50%, rgba(12, 24, 48, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.14);
+    }
+
+    .v2-version-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .v2-tag-pill {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.65);
+      color: #34d399;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .v2-version-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .v2-version-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .v2-toggle-group {
+      display: inline-flex;
+      background: #060b16;
+      padding: 0.28rem;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .v2-toggle-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .v2-toggle-btn:hover {
+      color: #ffffff;
+      background: rgba(25, 43, 77, 0.65);
+    }
+
+    .v2-toggle-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45);
+    }
+
+    /* Main Container */
+    .workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Presentation Mode Stage (Video + Synchronized Transcript Side-by-Side) */
+    .stage-container {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 1.35rem;
+      background: rgba(13, 22, 41, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .stage-container:fullscreen,
+    .stage-container:-webkit-full-screen {
+      background: #050912;
+      padding: 1.75rem 2.25rem;
+      border: none;
+      border-radius: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow-y: auto;
+      grid-template-columns: 1.75fr 1fr;
+      align-items: start;
+    }
+
+    /* Video Column */
+    .video-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    video#introVideo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* Live HUD Overlay on top of Video */
+    .video-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+      gap: 0.5rem;
+    }
+
+    .hud-pill {
+      background: rgba(6, 11, 22, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ltu-cyan);
+      box-shadow: 0 0 8px var(--ltu-cyan);
+    }
+
+    .hud-timecode {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #fbbf24;
+      background: rgba(6, 11, 22, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    /* Live Classroom Caption Overlay Banner */
+    .live-caption-banner {
+      background: rgba(9, 16, 31, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 4px solid var(--ltu-cyan);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.4rem;
+    }
+
+    .live-caption-text {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #f1f5f9;
+      line-height: 1.4;
+    }
+
+    .live-caption-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ltu-cyan);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Visual 30s Timeline Scrubber */
+    .timeline-scrubber-box {
+      background: rgba(15, 25, 45, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .scrubber-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .scrubber-track {
+      position: relative;
+      height: 26px;
+      background: #080e1c;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+    }
+
+    .scrubber-act-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      transition: filter 0.15s ease;
+      user-select: none;
+    }
+
+    .scrubber-act-seg:hover {
+      filter: brightness(1.25);
+    }
+
+    .scrubber-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff, 0 0 4px var(--ltu-gold);
+      pointer-events: none;
+      z-index: 5;
+      left: 0%;
+    }
+
+    .scrubber-slide-ticks {
+      position: relative;
+      height: 14px;
+      width: 100%;
+    }
+
+    .slide-tick {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0 2px;
+      transition: color 0.15s;
+    }
+
+    .slide-tick:hover {
+      color: var(--ltu-cyan);
+      font-weight: 700;
+    }
+
+    /* Custom Transport Control Bar */
+    .transport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: rgba(15, 25, 45, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.85rem;
+    }
+
+    .transport-left,
+    .transport-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 0.36rem 0.68rem;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .speed-select {
+      background: #0d1629;
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 6px;
+      padding: 0.32rem 0.5rem;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+
+    /* Right Column: Synchronized Transcript & Sound Cues */
+    .transcript-column {
+      display: flex;
+      flex-direction: column;
+      background: rgba(9, 16, 31, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 100%;
+      max-height: 580px;
+    }
+
+    .panel-header {
+      padding: 0.85rem 1.1rem;
+      background: rgba(18, 31, 56, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .panel-header h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-header .sub-badge {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--ltu-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .transcript-list {
+      padding: 0.85rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .transcript-item {
+      background: rgba(18, 31, 56, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .transcript-item:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateX(2px);
+    }
+
+    .transcript-item.active {
+      background: linear-gradient(135deg, rgba(23, 50, 96, 0.95) 0%, rgba(15, 35, 70, 0.95) 100%);
+      border-color: var(--ltu-cyan);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .transcript-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--ltu-cyan);
+      border-radius: 4px 0 0 4px;
+    }
+
+    .transcript-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      margin-bottom: 0.3rem;
+      gap: 0.4rem;
+    }
+
+    .transcript-act-tag {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ltu-cyan);
+    }
+
+    .transcript-time {
+      font-family: var(--font-mono);
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .transcript-quote {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .transcript-sfx {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-style: italic;
+    }
+
+    /* Section Block Headers */
+    .section-block {
+      background: rgba(13, 22, 41, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title-bar h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title-bar p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* 6-Act Chapter Jump Buttons Grid */
+    .acts-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.85rem;
+    }
+
+    .act-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--act-color, var(--ltu-cyan));
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .act-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--act-color, var(--ltu-cyan));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .act-btn.active {
+      background: var(--bg-card-active);
+      border-color: var(--act-color, var(--ltu-cyan));
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .act-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      width: 100%;
+    }
+
+    .act-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--act-color, var(--ltu-cyan));
+    }
+
+    .act-time-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #e2e8f0;
+      background: rgba(6, 11, 22, 0.65);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .act-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .act-slides-range {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .act-progress-bar {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.15rem;
+    }
+
+    .act-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--act-color, var(--ltu-cyan));
+      transition: width 0.1s linear;
+    }
+
+    /* 15-Slide Timeline Cards Grid */
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .slide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+      position: relative;
+    }
+
+    .slide-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .slide-card.active {
+      background: linear-gradient(145deg, rgba(23, 50, 96, 0.96) 0%, rgba(15, 33, 67, 0.96) 100%);
+      border-color: var(--ltu-cyan);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .slide-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .slide-badge-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--ltu-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .slide-card.active .slide-badge-num {
+      background: var(--ltu-cyan);
+      color: #060b16;
+    }
+
+    .slide-timestamp {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    .slide-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.32;
+    }
+
+    .slide-card-desc {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .slide-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .dual-jump-pills {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+    }
+
+    .jump-pill {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 0.18rem 0.48rem;
+      border-radius: 4px;
+      background: rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .jump-pill:hover {
+      background: var(--ltu-cyan);
+      color: #060b16;
+    }
+
+    /* Footer */
+    .lab-footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 1rem;
+    }
+
+    kbd {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 0.1rem 0.38rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #f8fafc;
+    }
+
+    @media (max-width: 1180px) {
+      .stage-container {
+        grid-template-columns: 1fr;
+      }
+      .acts-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .acts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .workspace {
+        padding: 1rem;
+      }
+      .lab-header {
+        padding: 0.85rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lawrence Tech Experimental Biomechanics Laboratory Header -->
+  <header class="lab-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="lab-crest" aria-hidden="true" title="Experimental Biomechanics Laboratory — Lawrence Tech">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <path d="M7 9.5l5 2 5-2"></path>
+            <path d="M12 11.5v4.5"></path>
+            <path d="M8.5 21l3.5-5 3.5 5"></path>
+            <circle cx="4" cy="12" r="1"></circle>
+            <circle cx="20" cy="12" r="1"></circle>
+          </svg>
+        </div>
+        <div class="title-block">
+          <h1>
+            Brief History of Human Biomechanics Measurements — 30-Second Student Motivation Intro
+            <span class="badge-30s">30.0s Master</span>
+          </h1>
+          <div class="subtitle-row">
+            <span class="author-highlight">Eric G. Meyer, PhD</span>
+            <span class="sep">•</span>
+            <span>Experimental Biomechanics Laboratory</span>
+            <span class="sep">•</span>
+            <span>Lawrence Technological University</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="../../index.html" class="btn" style="text-decoration: none;" title="Return to LTU Experimental Biomechanics Laboratory Website">
+          ← EBL Home
+        </a>
+        <a href="../Brief_History_of_Biomechanics_Slides.pdf" target="_blank" rel="noopener" class="btn" style="text-decoration: none;" title="Open Full 15-Slide Lecture Deck (PDF)">
+          📄 Lecture Slides (PDF)
+        </a>
+        <button type="button" class="btn btn-primary" id="btnPlayToggleHeader" title="Play or Pause Video (Space)">
+          <span id="headerPlayIcon">▶</span> <span id="headerPlayLabel">Play Intro</span>
+        </button>
+        <button type="button" class="btn btn-gold" id="btnPresentationMode" title="Enter Fullscreen Classroom Presentation Mode (F)">
+          ⛶ Presentation Mode (Fullscreen)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- Prominent Top Toggle Switch: Version 2A (Voiceover) vs Version 2B (Music + Kinetic Titles Only) -->
+    <section class="v2-version-bar" aria-label="Version 2 Audio Track Selector">
+      <div class="v2-version-info">
+        <span class="v2-tag-pill">V2 Ultra-Minimalist Cinema</span>
+        <span class="v2-version-label">Full-Bleed 1080p Widescreen • Zero Clutter HUD • Real LTU Lab Footage</span>
+        <span class="v2-version-sub" id="activeVersionStatus">Active: Version 2A (Natural 1.0x Voiceover)</span>
+      </div>
+      <div class="v2-toggle-group" role="group" aria-label="Select Video Audio Edition">
+        <button
+          type="button"
+          class="v2-toggle-btn active"
+          id="btnModeVoiceover"
+          data-src="Brief_History_Biomechanics_V2_Voiceover.mp4"
+          aria-pressed="true"
+        >
+          🎙️ Version 2A: Natural 1.0x Voiceover
+        </button>
+        <button
+          type="button"
+          class="v2-toggle-btn"
+          id="btnModeMusicOnly"
+          data-src="Brief_History_Biomechanics_V2_MusicOnly.mp4"
+          aria-pressed="false"
+        >
+          🎵 Version 2B: Music + Kinetic Titles Only
+        </button>
+      </div>
+    </section>
+
+    <!-- Video Stage & Synchronized Classroom Transcript -->
+    <section class="stage-container" id="presentationStage" aria-label="Video Player and Synchronized Transcript">
+      <div class="video-column">
+        <div class="video-frame-wrapper">
+          <div class="video-hud-top">
+            <div class="hud-pill">
+              <span class="dot" id="hudDot"></span>
+              <span id="hudActText">Scene 1 • Ancient Greece &amp; Da Vinci</span>
+            </div>
+            <div class="hud-timecode" id="hudTimecode">00.00s / 30.00s</div>
+          </div>
+
+          <video id="introVideo" controls preload="metadata" playsinline poster="../history_biomechanics_poster.jpg" src="Brief_History_Biomechanics_V2_Voiceover.mp4">
+            <source id="introVideoSource" src="Brief_History_Biomechanics_V2_Voiceover.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+
+        <!-- Live Classroom Accessibility Caption Banner -->
+        <div class="live-caption-banner" aria-live="polite">
+          <div class="live-caption-text" id="liveCaptionText">
+            “For millennia, from Aristotle's observations to Da Vinci's anatomical sketches, we studied motion by eye.”
+          </div>
+          <div class="live-caption-meta" id="liveSlideBadge">
+            Slide 1 • 0.00s
+          </div>
+        </div>
+
+        <!-- Proportional 30-Second Timeline Scrubber -->
+        <div class="timeline-scrubber-box">
+          <div class="scrubber-header">
+            <span>Interactive 30.0s Multi-Act Timeline (Click anywhere to seek)</span>
+            <span id="scrubberHoverTime">15 Slides • 6 Acts • 60 fps</span>
+          </div>
+          <div class="scrubber-track" id="scrubberTrack" title="Click to seek video">
+            <div class="scrubber-act-seg" style="width: 16.67%; background: rgba(56, 189, 248, 0.28);" data-seek="0.0">Act I (0–5s)</div>
+            <div class="scrubber-act-seg" style="width: 16.67%; background: rgba(245, 158, 11, 0.28);" data-seek="5.0">Act II (5–10s)</div>
+            <div class="scrubber-act-seg" style="width: 18.33%; background: rgba(16, 185, 129, 0.28);" data-seek="10.0">Act III (10–15.5s)</div>
+            <div class="scrubber-act-seg" style="width: 16.67%; background: rgba(168, 85, 247, 0.28);" data-seek="15.5">Act IV (15.5–20.5s)</div>
+            <div class="scrubber-act-seg" style="width: 16.67%; background: rgba(236, 72, 153, 0.28);" data-seek="20.5">Act V (20.5–25.5s)</div>
+            <div class="scrubber-act-seg" style="width: 15.00%; background: rgba(2, 132, 199, 0.42);" data-seek="25.5">Act VI (25.5–30s)</div>
+            <div class="scrubber-playhead" id="scrubberPlayhead"></div>
+          </div>
+          <div class="scrubber-slide-ticks" id="scrubberTicks"></div>
+        </div>
+
+        <!-- Custom Classroom Transport Bar -->
+        <div class="transport-bar">
+          <div class="transport-left">
+            <button type="button" class="btn btn-sm" id="btnRestart" title="Restart from 0.00s">⏮ 0.0s</button>
+            <button type="button" class="btn btn-sm" id="btnPrevSlide" title="Previous Slide Timestamp (Left Arrow)">◀ Prev Slide</button>
+            <button type="button" class="btn btn-sm" id="btnNextSlide" title="Next Slide Timestamp (Right Arrow)">Next Slide ▶</button>
+            <button type="button" class="btn btn-sm" id="btnFinale" title="Jump to Finale (25.50s)">★ Finale (25.5s)</button>
+          </div>
+          <div class="transport-right">
+            <label for="speedSelect" style="font-size: 0.76rem; color: var(--text-muted);">Speed:</label>
+            <select id="speedSelect" class="speed-select" title="Playback Speed">
+              <option value="0.5">0.50x (Slow Study)</option>
+              <option value="0.75">0.75x (Detailed)</option>
+              <option value="1" selected>1.00x (Real-Time 30s)</option>
+              <option value="1.25">1.25x</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="btnLoopToggle" aria-pressed="false" title="Toggle Continuous Classroom Loop (L)">
+              🔁 Loop: Off
+            </button>
+            <button type="button" class="btn btn-sm btn-gold" id="btnFullscreenStage" title="Toggle Presentation Mode Fullscreen (F)">
+              ⛶ Fullscreen Stage
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synchronized Interactive Transcript Display -->
+      <aside class="transcript-column" aria-label="Synchronized Narration Transcript">
+        <div class="panel-header">
+          <h2>
+            <span>🎙️ Synchronized Narration &amp; Audio Cues</span>
+          </h2>
+          <span class="sub-badge">Click any segment to jump</span>
+        </div>
+        <div class="transcript-list" id="transcriptList">
+          <!-- Populated dynamically and synchronized via timeupdate -->
+        </div>
+      </aside>
+    </section>
+
+    <!-- 6-Act Chapter Jump Buttons -->
+    <section class="section-block" aria-labelledby="actsHeading">
+      <div class="section-title-bar">
+        <h2 id="actsHeading">🎬 6-Act Storyboard Chapter Explorer</h2>
+        <p>Click any Act button (or press keys <kbd>1</kbd>–<kbd>6</kbd>) to seek directly to that narrative era.</p>
+      </div>
+      <div class="acts-grid" id="actsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 15-Slide Historical Timeline Explorer -->
+    <section class="section-block" aria-labelledby="slidesHeading">
+      <div class="section-title-bar">
+        <h2 id="slidesHeading">📊 15-Slide Historical &amp; Technological Timeline Cards</h2>
+        <p>Every slide from the presentation by Eric G. Meyer, PhD mapped to its exact millisecond cue in the 30-second video.</p>
+      </div>
+      <div class="slides-grid" id="slidesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="lab-footer">
+    Experimental Biomechanics Laboratory • Lawrence Technological University • Eric G. Meyer, PhD • Shortcuts:
+    <kbd>Space</kbd> Play/Pause • <kbd>F</kbd> Presentation Fullscreen • <kbd>1</kbd>–<kbd>6</kbd> Jump to Act • <kbd>←</kbd>/<kbd>→</kbd> Prev/Next Slide • <kbd>L</kbd> Loop
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const video = document.getElementById("introVideo");
+      const presentationStage = document.getElementById("presentationStage");
+      const hudActText = document.getElementById("hudActText");
+      const hudTimecode = document.getElementById("hudTimecode");
+      const liveCaptionText = document.getElementById("liveCaptionText");
+      const liveSlideBadge = document.getElementById("liveSlideBadge");
+      const scrubberPlayhead = document.getElementById("scrubberPlayhead");
+      const scrubberTrack = document.getElementById("scrubberTrack");
+      const scrubberTicks = document.getElementById("scrubberTicks");
+      const actsGrid = document.getElementById("actsGrid");
+      const slidesGrid = document.getElementById("slidesGrid");
+      const transcriptList = document.getElementById("transcriptList");
+      const btnPlayToggleHeader = document.getElementById("btnPlayToggleHeader");
+      const headerPlayIcon = document.getElementById("headerPlayIcon");
+      const headerPlayLabel = document.getElementById("headerPlayLabel");
+      const btnPresentationMode = document.getElementById("btnPresentationMode");
+      const btnFullscreenStage = document.getElementById("btnFullscreenStage");
+      const btnRestart = document.getElementById("btnRestart");
+      const btnPrevSlide = document.getElementById("btnPrevSlide");
+      const btnNextSlide = document.getElementById("btnNextSlide");
+      const btnFinale = document.getElementById("btnFinale");
+      const speedSelect = document.getElementById("speedSelect");
+      const btnLoopToggle = document.getElementById("btnLoopToggle");
+      const btnModeVoiceover = document.getElementById("btnModeVoiceover");
+      const btnModeMusicOnly = document.getElementById("btnModeMusicOnly");
+      const introVideoSource = document.getElementById("introVideoSource");
+      const activeVersionStatus = document.getElementById("activeVersionStatus");
+
+      const TOTAL_DURATION = 30.0;
+
+      function switchVideoVersion(mode) {
+        const isVO = mode === "vo";
+        const newSrc = isVO
+          ? "Brief_History_Biomechanics_V2_Voiceover.mp4"
+          : "Brief_History_Biomechanics_V2_MusicOnly.mp4";
+        const savedTime = video.currentTime || 0.0;
+        const wasPlaying = !video.paused && !video.ended;
+        const savedRate = video.playbackRate || 1.0;
+
+        if (btnModeVoiceover && btnModeMusicOnly) {
+          btnModeVoiceover.classList.toggle("active", isVO);
+          btnModeVoiceover.setAttribute("aria-pressed", String(isVO));
+          btnModeMusicOnly.classList.toggle("active", !isVO);
+          btnModeMusicOnly.setAttribute("aria-pressed", String(!isVO));
+        }
+        if (activeVersionStatus) {
+          activeVersionStatus.textContent = isVO
+            ? "Active: Version 2A (Natural 1.0x Voiceover)"
+            : "Active: Version 2B (Music + Kinetic Titles Only — Zero AI Voiceover)";
+        }
+
+        if (introVideoSource) {
+          introVideoSource.src = newSrc;
+        }
+        video.src = newSrc;
+        video.load();
+        video.addEventListener("loadedmetadata", function onLoadedMeta() {
+          video.removeEventListener("loadedmetadata", onLoadedMeta);
+          try {
+            video.currentTime = savedTime;
+            video.playbackRate = savedRate;
+          } catch (e) {}
+          if (wasPlaying) {
+            video.play().catch(function () {});
+          }
+          updateUIForTime(savedTime);
+        });
+      }
+
+      if (btnModeVoiceover) {
+        btnModeVoiceover.addEventListener("click", function () {
+          switchVideoVersion("vo");
+        });
+      }
+      if (btnModeMusicOnly) {
+        btnModeMusicOnly.addEventListener("click", function () {
+          switchVideoVersion("music");
+        });
+      }
+
+      // 6-Act Structure matching timing_metadata.json and storyboard
+      const ACTS = [
+        {
+          id: "act1",
+          num: "Act I",
+          name: "Ancient & Renaissance Observation",
+          start: 0.0,
+          end: 5.0,
+          speechStart: 0.2,
+          speechEnd: 4.64,
+          color: "#38bdf8",
+          slidesLabel: "Slides 1–3 (350 BCE – 1500 CE)",
+          transcript: "For millennia, from Aristotle's observations to Da Vinci's anatomical sketches, we studied motion by eye.",
+          sfxCue: "Warm D-minor string pad & 100 BPM anatomical heartbeat pulse"
+        },
+        {
+          id: "act2",
+          num: "Act II",
+          name: "Muybridge & 2D Videography",
+          start: 5.0,
+          end: 10.0,
+          speechStart: 5.1,
+          speechEnd: 9.64,
+          color: "#f59e0b",
+          slidesLabel: "Slides 4–5 (1878 – 1970s)",
+          transcript: "Then, Muybridge's stop-motion cameras and 2D videography froze milliseconds into data.",
+          sfxCue: "4× mechanical camera shutter snaps (5.1s–6.0s) + 120 BPM synth bass (7.5s)"
+        },
+        {
+          id: "act3",
+          num: "Act III",
+          name: "3D MoCap, Performance Capture & Markerless",
+          start: 10.0,
+          end: 15.5,
+          speechStart: 10.1,
+          speechEnd: 15.14,
+          color: "#10b981",
+          slidesLabel: "Slides 6–8 (1990s – 2010s)",
+          transcript: "3D infrared markers, performance capture and markerless sensors unlocked full-body digital tracking.",
+          sfxCue: "Driving 120 BPM 16th-note arpeggio + optical telemetry chirps (10.1s, 11.9s, 13.7s)"
+        },
+        {
+          id: "act4",
+          num: "Act IV",
+          name: "Kinematics, Kinetics & Muscle Models",
+          start: 15.5,
+          end: 20.5,
+          speechStart: 15.6,
+          speechEnd: 19.76,
+          color: "#a855f7",
+          slidesLabel: "Slides 9–10 (Inverse Dynamics & Forces)",
+          transcript: "Kinematic and muscular models now reveal invisible joint torques and muscle forces.",
+          sfxCue: "Deep kinetic sub-bass impacts + rising harmonic tension swell"
+        },
+        {
+          id: "act5",
+          num: "Act V",
+          name: "Wearables, AI Pose & Driver Monitoring",
+          start: 20.5,
+          end: 25.5,
+          speechStart: 20.6,
+          speechEnd: 24.97,
+          color: "#ec4899",
+          slidesLabel: "Slides 11–15 (IMUs, AI Vision & DMS)",
+          transcript: "While wearables, AI pose detection and driver monitoring transform everyday life.",
+          sfxCue: "Futuristic FM bell arpeggio + cabin radar telemetry ping at 23.80s"
+        },
+        {
+          id: "act6",
+          num: "Act VI",
+          name: "LTU Experimental Biomechanics Lab Finale",
+          start: 25.5,
+          end: 30.0,
+          speechStart: 25.55,
+          speechEnd: 28.87,
+          color: "#0ea5e9",
+          slidesLabel: "Slide 1 Finale Reprise (25.5s – 30.0s)",
+          transcript: "Welcome to Lawrence Tech's Experimental Biomechanics Lab. Let's measure the future!",
+          sfxCue: "Inspiring D-Major add9 harmonic resolution + shimmering chime flourish (28.2s–29.7s)"
+        }
+      ];
+
+      // 15 Slides with exact timestamps required by specification
+      const SLIDES = [
+        {
+          num: 1,
+          title: "Brief History of Human Biomechanics Measurements (Intro & Finale)",
+          time: 0.0,
+          altTime: 25.5,
+          timeLabel: "0.0s & 25.5s",
+          actId: "act1",
+          era: "LTU Lab Overview",
+          desc: "Title card and grand finale bookend showcasing the Experimental Biomechanics Laboratory at Lawrence Technological University.",
+          isActive: function (t) {
+            return (t >= 0.0 && t < 1.15) || (t >= 25.5 && t <= 30.05);
+          }
+        },
+        {
+          num: 2,
+          title: "Ancient Biomechanics: Early Ideas (350 BCE)",
+          time: 1.15,
+          timeLabel: "1.15s",
+          actId: "act1",
+          era: "350 BCE • Antiquity",
+          desc: "Aristotle's De Motu Animalium (On the Movement of Animals) establishes foundational qualitative analysis of animal and human locomotion.",
+          isActive: function (t) {
+            return t >= 1.15 && t < 3.05;
+          }
+        },
+        {
+          num: 3,
+          title: "Renaissance Biomechanics: Da Vinci (1500 CE)",
+          time: 3.05,
+          timeLabel: "3.05s",
+          actId: "act1",
+          era: "1500 CE • Renaissance",
+          desc: "Leonardo da Vinci's anatomical dissections, Vitruvian proportions and mechanical lever models of tendons and skeleton.",
+          isActive: function (t) {
+            return t >= 3.05 && t < 5.00;
+          }
+        },
+        {
+          num: 4,
+          title: "Muybridge: Stop-Motion Milestones (1878)",
+          time: 5.00,
+          timeLabel: "5.00s",
+          actId: "act2",
+          era: "1878 • Chronophotography",
+          desc: "Eadweard Muybridge's sequential high-speed camera arrays capture rapid equine and human locomotion phases invisible to the naked eye.",
+          isActive: function (t) {
+            return t >= 5.00 && t < 7.50;
+          }
+        },
+        {
+          num: 5,
+          title: "2D Videography in Biomechanics (1970s)",
+          time: 7.50,
+          timeLabel: "7.50s",
+          actId: "act2",
+          era: "1970s • Planar Kinematics",
+          desc: "High-speed film and video digitization enable frame-by-frame planar joint angle and trajectory tracking in clinical & sports labs.",
+          isActive: function (t) {
+            return t >= 7.50 && t < 10.00;
+          }
+        },
+        {
+          num: 6,
+          title: "Marker-Based 3D Motion Capture (1990s)",
+          time: 10.00,
+          timeLabel: "10.00s",
+          actId: "act3",
+          era: "1990s • Gold-Standard Optical 3D",
+          desc: "Multi-camera infrared arrays track retroreflective anatomical markers in 3D space with sub-millimeter precision.",
+          isActive: function (t) {
+            return t >= 10.00 && t < 11.85;
+          }
+        },
+        {
+          num: 7,
+          title: "Actor Performance Capture (2000s)",
+          time: 11.85,
+          timeLabel: "11.85s",
+          actId: "act3",
+          era: "2000s • Cinema & Gaming",
+          desc: "Full-body and facial optical performance capture brings lifelike biomechanical kinematics to cinema, VFX and video games.",
+          isActive: function (t) {
+            return t >= 11.85 && t < 13.65;
+          }
+        },
+        {
+          num: 8,
+          title: "Markerless Motion Capture (2010s)",
+          time: 13.65,
+          timeLabel: "13.65s",
+          actId: "act3",
+          era: "2010s • Depth & RGB Sensors",
+          desc: "Depth cameras and computer vision algorithms track 3D skeletal kinematics without requiring suit markers.",
+          isActive: function (t) {
+            return t >= 13.65 && t < 15.50;
+          }
+        },
+        {
+          num: 9,
+          title: "Joint Kinematics & Kinetics",
+          time: 15.50,
+          timeLabel: "15.50s",
+          actId: "act4",
+          era: "6-DOF & Force Plates",
+          desc: "Combining 3D skeletal kinematics with ground reaction force plates to compute net 3D joint moments and powers via inverse dynamics.",
+          isActive: function (t) {
+            return t >= 15.50 && t < 18.00;
+          }
+        },
+        {
+          num: 10,
+          title: "Muscular Models: Force Prediction",
+          time: 18.00,
+          timeLabel: "18.00s",
+          actId: "act4",
+          era: "Musculoskeletal Simulation",
+          desc: "Neuromusculoskeletal modeling (e.g., OpenSim) resolves muscle redundancy to estimate individual muscle activations and tendon forces.",
+          isActive: function (t) {
+            return t >= 18.00 && t < 20.50;
+          }
+        },
+        {
+          num: 11,
+          title: "Pedometers and Biomechanics",
+          time: 20.50,
+          timeLabel: "20.50s",
+          actId: "act5",
+          era: "Ubiquitous Step & Gait Sensing",
+          desc: "From mechanical pendulums to MEMS accelerometers quantifying daily ambulatory volume, cadence and real-world gait health.",
+          isActive: function (t) {
+            return t >= 20.50 && t < 22.15;
+          }
+        },
+        {
+          num: 12,
+          title: "Wearable Athlete Sensors",
+          time: 20.50,
+          timeLabel: "20.50s",
+          actId: "act5",
+          era: "On-Field IMU & GPS Telemetry",
+          desc: "Body-worn inertial measurement units (IMUs), physiological monitors and smart textiles capturing workload out on the field.",
+          isActive: function (t) {
+            return t >= 20.50 && t < 22.15;
+          }
+        },
+        {
+          num: 13,
+          title: "Future Movement Measurement (AI & ML)",
+          time: 22.15,
+          timeLabel: "22.15s",
+          actId: "act5",
+          era: "Deep Learning Biomechanics",
+          desc: "Physics-informed machine learning and smartphone video analytics (like OpenCap) democratizing lab-grade biomechanics everywhere.",
+          isActive: function (t) {
+            return t >= 22.15 && t < 23.80;
+          }
+        },
+        {
+          num: 14,
+          title: "Pose Detection and Vision",
+          time: 22.15,
+          timeLabel: "22.15s",
+          actId: "act5",
+          era: "Real-Time Neural Keypoints",
+          desc: "Convolutional and transformer vision networks extracting 2D/3D anatomical keypoints in real time from standard video streams.",
+          isActive: function (t) {
+            return t >= 22.15 && t < 23.80;
+          }
+        },
+        {
+          num: 15,
+          title: "Driver Monitoring Systems",
+          time: 23.80,
+          timeLabel: "23.80s",
+          actId: "act5",
+          era: "Automotive Safety & Ergonomics",
+          desc: "In-cabin optical, infrared and radar biomechanics tracking head pose, gaze, posture and alertness for active vehicle safety.",
+          isActive: function (t) {
+            return t >= 23.80 && t < 25.50;
+          }
+        }
+      ];
+
+      // Ordered unique jump points for Prev/Next Slide navigation
+      const ORDERED_SLIDE_TIMES = [0.0, 1.15, 3.05, 5.00, 7.50, 10.00, 11.85, 13.65, 15.50, 18.00, 20.50, 22.15, 23.80, 25.50];
+
+      // Attach WebVTT captions track dynamically so native video CC toggle also works
+      function attachNativeCaptionsTrack() {
+        const vttLines = [
+          "WEBVTT",
+          "",
+          "1",
+          "00:00:00.200 --> 00:00:04.950",
+          "For millennia, from Aristotle's observations to Da Vinci's anatomical sketches, we studied motion by eye.",
+          "",
+          "2",
+          "00:00:05.100 --> 00:00:09.950",
+          "Then, Muybridge's stop-motion cameras and 2D videography froze milliseconds into data.",
+          "",
+          "3",
+          "00:00:10.100 --> 00:00:15.450",
+          "3D infrared markers, performance capture and markerless sensors unlocked full-body digital tracking.",
+          "",
+          "4",
+          "00:00:15.600 --> 00:00:20.450",
+          "Kinematic and muscular models now reveal invisible joint torques and muscle forces.",
+          "",
+          "5",
+          "00:00:20.600 --> 00:00:25.450",
+          "While wearables, AI pose detection and driver monitoring transform everyday life.",
+          "",
+          "6",
+          "00:00:25.550 --> 00:00:29.900",
+          "Welcome to Lawrence Tech's Experimental Biomechanics Lab. Let's measure the future!"
+        ].join("\n");
+
+        try {
+          const blob = new Blob([vttLines], { type: "text/vtt" });
+          const track = document.createElement("track");
+          track.kind = "captions";
+          track.label = "English (Synchronized Transcript)";
+          track.srclang = "en";
+          track.src = URL.createObjectURL(blob);
+          track.default = true;
+          video.appendChild(track);
+        } catch (err) {
+          // Ignore if browser restricts blob tracks on local file protocol
+        }
+      }
+
+      // Seek helper that updates currentTime and plays immediately
+      function seekAndPlay(targetSeconds) {
+        const clamped = Math.max(0, Math.min(TOTAL_DURATION, Number(targetSeconds) || 0));
+        try {
+          video.currentTime = clamped;
+        } catch (e) {
+          // If metadata hasn't loaded yet, set once loadedmetadata fires
+          video.addEventListener("loadedmetadata", function onMeta() {
+            video.removeEventListener("loadedmetadata", onMeta);
+            video.currentTime = clamped;
+          });
+        }
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {
+            // Autoplay or missing file fallback: still update UI state immediately
+          });
+        }
+        updateUIForTime(clamped);
+      }
+
+      // Build Scrubber Slide Tick Marks
+      function renderScrubberTicks() {
+        scrubberTicks.innerHTML = "";
+        ORDERED_SLIDE_TIMES.forEach(function (sec) {
+          const pct = (sec / TOTAL_DURATION) * 100;
+          const tick = document.createElement("span");
+          tick.className = "slide-tick";
+          tick.style.left = pct.toFixed(2) + "%";
+          tick.textContent = sec.toFixed(sec % 1 === 0 ? 1 : 2) + "s";
+          tick.title = "Jump to " + sec.toFixed(2) + "s";
+          tick.addEventListener("click", function (e) {
+            e.stopPropagation();
+            seekAndPlay(sec);
+          });
+          scrubberTicks.appendChild(tick);
+        });
+      }
+
+      // Build 6-Act Chapter Buttons
+      function renderActs() {
+        actsGrid.innerHTML = "";
+        ACTS.forEach(function (act, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "act-btn";
+          btn.id = "act-btn-" + act.id;
+          btn.style.setProperty("--act-color", act.color);
+          btn.setAttribute("data-start", act.start);
+          btn.innerHTML =
+            '<div class="act-btn-top">' +
+              '<span class="act-num">' + act.num + '</span>' +
+              '<span class="act-time-badge">' + act.start.toFixed(1) + 's – ' + act.end.toFixed(1) + 's</span>' +
+            '</div>' +
+            '<div class="act-title">' + act.name + '</div>' +
+            '<div class="act-slides-range">' +
+              '<span>' + act.slidesLabel + '</span>' +
+              '<span>Key ' + (idx + 1) + '</span>' +
+            '</div>' +
+            '<div class="act-progress-bar">' +
+              '<div class="act-progress-fill" id="act-prog-' + act.id + '"></div>' +
+            '</div>';
+
+          btn.addEventListener("click", function () {
+            seekAndPlay(act.start);
+          });
+          actsGrid.appendChild(btn);
+        });
+      }
+
+      // Build Synchronized Transcript List
+      function renderTranscript() {
+        transcriptList.innerHTML = "";
+        ACTS.forEach(function (act) {
+          const item = document.createElement("div");
+          item.className = "transcript-item";
+          item.id = "trans-item-" + act.id;
+          item.setAttribute("role", "button");
+          item.setAttribute("tabindex", "0");
+          item.innerHTML =
+            '<div class="transcript-meta">' +
+              '<span class="transcript-act-tag" style="color:' + act.color + ';">' + act.num + ' • ' + act.name + '</span>' +
+              '<span class="transcript-time">' + act.start.toFixed(2) + 's – ' + act.end.toFixed(2) + 's</span>' +
+            '</div>' +
+            '<div class="transcript-quote">“' + act.transcript + '”</div>' +
+            '<div class="transcript-sfx">🔊 ' + act.sfxCue + '</div>';
+
+          item.addEventListener("click", function () {
+            seekAndPlay(act.start);
+          });
+          item.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              seekAndPlay(act.start);
+            }
+          });
+          transcriptList.appendChild(item);
+        });
+      }
+
+      // Build 15-Slide Timeline Cards
+      function renderSlides() {
+        slidesGrid.innerHTML = "";
+        SLIDES.forEach(function (slide) {
+          const card = document.createElement("div");
+          card.className = "slide-card";
+          card.id = "slide-card-" + slide.num;
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+
+          let dualButtonsHtml = "";
+          if (typeof slide.altTime === "number") {
+            dualButtonsHtml =
+              '<div class="dual-jump-pills">' +
+                '<span class="jump-pill" data-jump="0.0" title="Jump to Opening Title (0.00s)">▶ 0.0s Intro</span>' +
+                '<span class="jump-pill" data-jump="25.5" title="Jump to Finale Reprise (25.50s)">★ 25.5s Finale</span>' +
+              '</div>';
+          }
+
+          card.innerHTML =
+            '<div class="slide-card-header">' +
+              '<span class="slide-badge-num">Slide ' + slide.num + '</span>' +
+              '<span class="slide-timestamp">' + slide.timeLabel + '</span>' +
+            '</div>' +
+            '<div class="slide-card-title">' + slide.title + '</div>' +
+            '<div class="slide-card-desc">' + slide.desc + '</div>' +
+            dualButtonsHtml +
+            '<div class="slide-card-footer">' +
+              '<span>' + slide.era + '</span>' +
+              '<span style="color: var(--ltu-cyan); font-weight: 600;">Seek → ' + slide.time.toFixed(2) + 's</span>' +
+            '</div>';
+
+          card.addEventListener("click", function (e) {
+            const pill = e.target.closest(".jump-pill");
+            if (pill && pill.hasAttribute("data-jump")) {
+              e.stopPropagation();
+              seekAndPlay(parseFloat(pill.getAttribute("data-jump")));
+              return;
+            }
+            seekAndPlay(slide.time);
+          });
+
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              seekAndPlay(slide.time);
+            }
+          });
+
+          slidesGrid.appendChild(card);
+        });
+      }
+
+      // Real-time UI Synchronization on timeupdate
+      function updateUIForTime(currentTime) {
+        const t = Math.max(0, Math.min(TOTAL_DURATION, currentTime || 0));
+
+        // 1. Update Timecode & Playhead
+        hudTimecode.textContent = t.toFixed(2).padStart(5, "0") + "s / 30.00s";
+        const pct = (t / TOTAL_DURATION) * 100;
+        scrubberPlayhead.style.left = pct.toFixed(2) + "%";
+
+        // 2. Highlight Active Act & Transcript Segment
+        let currentAct = ACTS[0];
+        ACTS.forEach(function (act, idx) {
+          const isLast = idx === ACTS.length - 1;
+          const active = (t >= act.start && (t < act.end || (isLast && t <= 30.05)));
+          const btn = document.getElementById("act-btn-" + act.id);
+          const trans = document.getElementById("trans-item-" + act.id);
+          const prog = document.getElementById("act-prog-" + act.id);
+
+          if (active) {
+            currentAct = act;
+            if (btn) btn.classList.add("active");
+            if (trans) trans.classList.add("active");
+          } else {
+            if (btn) btn.classList.remove("active");
+            if (trans) trans.classList.remove("active");
+          }
+
+          if (prog) {
+            if (t <= act.start) {
+              prog.style.width = "0%";
+            } else if (t >= act.end) {
+              prog.style.width = "100%";
+            } else {
+              const actPct = ((t - act.start) / (act.end - act.start)) * 100;
+              prog.style.width = actPct.toFixed(1) + "%";
+            }
+          }
+        });
+
+        hudActText.textContent = currentAct.num + " • " + currentAct.name;
+        liveCaptionText.textContent = "“" + currentAct.transcript + "”";
+
+        // 3. Highlight Active Slide(s) among the 15 Slide Cards
+        const activeSlideNums = [];
+        SLIDES.forEach(function (slide) {
+          const card = document.getElementById("slide-card-" + slide.num);
+          const active = slide.isActive(t);
+          if (card) {
+            if (active) {
+              card.classList.add("active");
+              activeSlideNums.push("Slide " + slide.num);
+            } else {
+              card.classList.remove("active");
+            }
+          }
+        });
+
+        if (activeSlideNums.length > 0) {
+          liveSlideBadge.textContent = activeSlideNums.join(" & ") + " • " + t.toFixed(2) + "s";
+        }
+      }
+
+      // Wire up Video Events
+      video.addEventListener("timeupdate", function () {
+        updateUIForTime(video.currentTime);
+      });
+
+      video.addEventListener("seeking", function () {
+        updateUIForTime(video.currentTime);
+      });
+
+      video.addEventListener("play", function () {
+        headerPlayIcon.textContent = "⏸";
+        headerPlayLabel.textContent = "Pause Intro";
+      });
+
+      video.addEventListener("pause", function () {
+        headerPlayIcon.textContent = "▶";
+        headerPlayLabel.textContent = "Play Intro";
+      });
+
+      // Header Play/Pause button
+      btnPlayToggleHeader.addEventListener("click", function () {
+        if (video.paused || video.ended) {
+          video.play().catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+
+      // Scrubber Track click-to-seek
+      scrubberTrack.addEventListener("click", function (e) {
+        const rect = scrubberTrack.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+        seekAndPlay(ratio * TOTAL_DURATION);
+      });
+
+      // Transport Controls
+      btnRestart.addEventListener("click", function () {
+        seekAndPlay(0.0);
+      });
+
+      btnFinale.addEventListener("click", function () {
+        seekAndPlay(25.5);
+      });
+
+      btnPrevSlide.addEventListener("click", function () {
+        const cur = video.currentTime || 0;
+        let target = 0.0;
+        for (let i = ORDERED_SLIDE_TIMES.length - 1; i >= 0; i--) {
+          if (ORDERED_SLIDE_TIMES[i] < cur - 0.35) {
+            target = ORDERED_SLIDE_TIMES[i];
+            break;
+          }
+        }
+        seekAndPlay(target);
+      });
+
+      btnNextSlide.addEventListener("click", function () {
+        const cur = video.currentTime || 0;
+        let target = ORDERED_SLIDE_TIMES[0];
+        for (let i = 0; i < ORDERED_SLIDE_TIMES.length; i++) {
+          if (ORDERED_SLIDE_TIMES[i] > cur + 0.15) {
+            target = ORDERED_SLIDE_TIMES[i];
+            break;
+          }
+        }
+        seekAndPlay(target);
+      });
+
+      speedSelect.addEventListener("change", function () {
+        video.playbackRate = parseFloat(speedSelect.value) || 1.0;
+      });
+
+      btnLoopToggle.addEventListener("click", function () {
+        video.loop = !video.loop;
+        btnLoopToggle.setAttribute("aria-pressed", String(video.loop));
+        btnLoopToggle.textContent = video.loop ? "🔁 Loop: On" : "🔁 Loop: Off";
+      });
+
+      // Presentation Mode (Fullscreen) toggle
+      function togglePresentationFullscreen() {
+        if (!document.fullscreenElement) {
+          if (presentationStage.requestFullscreen) {
+            presentationStage.requestFullscreen().catch(function () {});
+          } else if (video.requestFullscreen) {
+            video.requestFullscreen().catch(function () {});
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        }
+      }
+
+      btnPresentationMode.addEventListener("click", togglePresentationFullscreen);
+      btnFullscreenStage.addEventListener("click", togglePresentationFullscreen);
+
+      // Keyboard Shortcuts for Classroom Presentation
+      document.addEventListener("keydown", function (e) {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) {
+          return;
+        }
+        if (e.key === " " && e.target === document.body) {
+          e.preventDefault();
+          if (video.paused) video.play().catch(function () {});
+          else video.pause();
+        } else if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          togglePresentationFullscreen();
+        } else if (e.key === "l" || e.key === "L") {
+          e.preventDefault();
+          btnLoopToggle.click();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          btnPrevSlide.click();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          btnNextSlide.click();
+        } else if (e.key >= "1" && e.key <= "6") {
+          const actIdx = parseInt(e.key, 10) - 1;
+          if (ACTS[actIdx]) {
+            e.preventDefault();
+            seekAndPlay(ACTS[actIdx].start);
+          }
+        }
+      });
+
+      // Initialize UI
+      attachNativeCaptionsTrack();
+      renderScrubberTicks();
+      renderActs();
+      renderTranscript();
+      renderSlides();
+      updateUIForTime(0.0);
+    })();
+  </script>
+</body>
+</html>

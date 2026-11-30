@@ -1,5 +1,6 @@
-# Video files exceeding GitHub file limits
+# Video files exceeding GitHub file limits (keep seminar companion MP4s tracked)
 *.mp4
+!seminars/**/*.mp4
 *.mov
 
 # Temporary & Python caches

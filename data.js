@@ -92,7 +92,7 @@ window.EBL_DATA = {
     "description": "Authentic clinical simulation modules presented at SB3C 2020 and published on KEEN Card #1047: VR haptics, lower extremity model assembly, ACL drilling, THA hip broaching, ORIF bone plating and Versah osseodensification.",
     "features": [
       "Interactive 15-week surgical curriculum explorer",
-      "Hands-on surgical demonstrations (Activities A–G)",
+      "Hands-on surgical demonstrations (Activities A\u2013G)",
       "Effectual reasoning & dual pedagogical learning cycles",
       "PBL: Clinician-Engineer Opportunity Creation project"
     ],
@@ -249,6 +249,82 @@ window.EBL_DATA = {
       "Interactive Plotly dashboard with auto-exporting Excel and high-res figures"
     ],
     "image": "jump_landing_opensim_thumb.png"
+  },
+  {
+    "id": "cartilage-scale-simulation",
+    "title": "Cartilage Construct Scale & Oxygen Transport Simulator",
+    "subtitle": "Buckley, Meyer & Kelly (2012) Reaction-Diffusion PDE & MSC Chondrogenesis",
+    "course": "BME 5313 / 6303 Cellular Mechanobiology & BME 4313",
+    "badge": "SAL & Tissue Engineering",
+    "category": "biomechanics",
+    "url": "https://ltuebl.github.io/CartilageScaleSimulation/",
+    "repo": "https://github.com/LTUebl/CartilageScaleSimulation",
+    "icon": "bi-droplet-half",
+    "description": "Interactive 2D axisymmetric Michaelis-Menten oxygen reaction-diffusion PDE solver, spatial ECM synthesis (sGAG and collagen) simulator and unconfined compression biomechanics analyzer for MSC-seeded agarose hydrogels across four construct scales, based on Meyer, Buckley and Kelly (2012).",
+    "features": [
+      "Real-time axisymmetric O2 reaction-diffusion PDE and Mackie-Meares diffusivity",
+      "Dual 3D cutaway well and virtual histology (Alcian Blue sGAG and Picrosirius Red)",
+      "Cored subregion benchmarks (TA, BA, TC and BC) validated against published data",
+      "42-day MSC chondrogenesis time-lapse and compressive moduli (E_eq and E_dyn)"
+    ],
+    "image": "cartilage_scale_sim_thumb.jpg"
+  },
+  {
+    "id": "fracture-healing-simulation",
+    "title": "Bone Fracture Healing & Mechanoregulation Simulator",
+    "subtitle": "Byrne, Lacroix & Prendergast (2011) Tibial Callus Lattice & Fixation",
+    "course": "BME 5313 / 6303 Mechanobiology & BME 5303 Orthopedics",
+    "badge": "SAL & Mechanobiology",
+    "category": "biomechanics",
+    "url": "https://ltuebl.github.io/FractureHealingSimulation/",
+    "repo": "https://github.com/LTUebl/FractureHealingSimulation",
+    "icon": "bi-bandaid",
+    "description": "Interactive coupled poroelastic mechanoregulation and stochastic cell-lattice simulator of human tibial fracture healing based on Byrne, Lacroix and Prendergast (2011) and Perier-Metz et al. (2020). Models 380-day tissue differentiation driven by octahedral shear strain and interstitial fluid flow.",
+    "features": [
+      "Prendergast biophysical stimulus (S = gamma/a + v/b) and live phase diagram",
+      "External fixator, locking plate (stress shielding), IM nail and cast mechanics",
+      "Critical-size defect bridging with autografts, BMP-2 and 3D scaffolds",
+      "380-day callus lattice time-lapse with union stiffness (15 Nm/deg) tracking"
+    ],
+    "image": "fracture_healing_sim_thumb.jpg"
+  },
+  {
+    "id": "myosin-lever-arm",
+    "title": "Myosin Lever Arm & Molecular Elasticity Simulator",
+    "subtitle": "Uyeda, Abramson & Spudich (1996), Howard Cantilever & AlphaFold pLDDT",
+    "course": "BME 5313 / 6303 Cellular Mechanobiology",
+    "badge": "SAL & Molecular Biophysics",
+    "category": "biomechanics",
+    "url": "https://ltuebl.github.io/MyosinLeverArmSimulation/",
+    "repo": "https://github.com/LTUebl/MyosinLeverArmSimulation",
+    "icon": "bi-lightning-charge",
+    "description": "Interactive biophysical simulation of the swinging neck-lever model and Euler-Bernoulli molecular cantilever elasticity (Uyeda, Abramson and Spudich 1996; Howard Appendix), coupling light-chain PTM regulation with AlphaFold DB v6 structural flexibility profiles.",
+    "features": [
+      "Dictyostelium LC mutant series, beta-cardiac (MYH7), smooth and Myosin Va isoforms",
+      "Cantilever beam scaling vs. rigid-rod pivot models across power-stroke states",
+      "RLC phosphorylation (10S/IHM release) and scallop Ca2+ hinge-locking PTMs",
+      "Per-residue AlphaFold DB v6 pLDDT structural confidence and hinge mapping"
+    ],
+    "image": "myosin_lever_arm_sim_thumb.jpg"
+  },
+  {
+    "id": "xiao-dual-imu-kinematics",
+    "title": "XIAO Dual-IMU 3D Knee & Joint Kinematics Suite",
+    "subtitle": "Direct iPhone BLE & Web Serial 3D Anatomical Telemetry (ICM-20948)",
+    "course": "BME 3113 Wearable Tech / BME 3303 & 3301 Biomechanics Lab",
+    "badge": "Wearables & BLE Telemetry",
+    "category": "wearables",
+    "url": "https://ltuebl.github.io/XIAOdisplay_2IMUs/",
+    "repo": "https://github.com/LTUebl/XIAOdisplay_2IMUs",
+    "icon": "bi-bluetooth",
+    "description": "Wearable hardware-in-the-loop 3D anatomical joint kinematics platform powered by a Seeed XIAO nRF52840 1.14-inch IPS display and dual daisy-chained Adafruit ICM-20948 9-DOF IMUs across a compression knee sleeve. Streams calibrated Z-Y-X 3D joint angles to iPhone BLE and desktop Web Serial with a built-in 3D demo.",
+    "features": [
+      "Dual ICM-20948 quaternion fusion and Z-Y-X 3D Euler angles (Flex/Ext, Var/Val and Int/Ext)",
+      "Direct iPhone BLE app (iphone.html) and desktop Web Serial lab dashboard",
+      "Three.js 3D anatomical knee, wrist, elbow and ankle viewer with live LCD mirror",
+      "One-tap standing 0 deg auto-calibration, iOS AirDrop CSV and graphical PDF reports"
+    ],
+    "image": "xiao_dual_imu_thumb.jpg"
   }
 ],
     keenCards: [
@@ -550,7 +626,7 @@ window.EBL_DATA = {
     "id": "poster-04",
     "filename": "ASBPoster_FAST2025.pdf",
     "title": "Fast Acting Concussion Evaluator (F.A.C.E): From Symptoms to Stats",
-    "authors": "Daniela Scagnetti, Jeffry Fuhrmann, Sydney Robinson, Amber Drvodelic, Eric G. Meyer PhD",
+    "authors": "Daniela Scagnetti, Jeffry Fuhrmann, Sydney Robinson, Amber Drvodelic, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2025",
     "category": "Senior Capstone Design",
@@ -589,7 +665,7 @@ window.EBL_DATA = {
     "id": "poster-07",
     "filename": "AUTO-Trac Poster2015.pdf",
     "title": "AUTO-Trac: Automated Tracking and Kinematics in High-Impact Testing",
-    "authors": "EBL Biomechanics Research Team, Eric G. Meyer PhD",
+    "authors": "EBL Biomechanics Research Team, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2015",
     "category": "Biomechanics & Injury",
@@ -628,7 +704,7 @@ window.EBL_DATA = {
     "id": "poster-10",
     "filename": "CarolinMinners Poster_ResearchDay.pdf",
     "title": "Golf Swing Biomechanics: Instrumented Grip Force & Kinematic Telemetry",
-    "authors": "Carolin Minners, Eric G. Meyer PhD",
+    "authors": "Carolin Minners, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2023",
     "category": "Wearables & Sensing",
@@ -680,7 +756,7 @@ window.EBL_DATA = {
     "id": "poster-14",
     "filename": "EPIC Poster_Capstone2012.pdf",
     "title": "High Resolution Imaging of Intervertebral Disc Degeneration using EPIC-microCT",
-    "authors": "Olesya Motovylyak, Michael Newton, Eric G. Meyer PhD",
+    "authors": "Olesya Motovylyak, Michael Newton, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2012",
     "category": "Orthopedics & Implants",
@@ -719,7 +795,7 @@ window.EBL_DATA = {
     "id": "poster-17",
     "filename": "Magic_Mirror_ResearchDay2025.pdf",
     "title": "Magic Mirror: Interactive Computer Vision Rehabilitation Display",
-    "authors": "EBL Interactive Vision Research Team, Eric G. Meyer PhD",
+    "authors": "EBL Interactive Vision Research Team, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2025",
     "category": "Wearables & Sensing",
@@ -732,7 +808,7 @@ window.EBL_DATA = {
     "id": "poster-18",
     "filename": "Mechanical Testing of a Spinal Fusion System.pdf",
     "title": "Biomechanical Testing of a Spinal Fusion System Under Multiaxial Fatigue",
-    "authors": "Ryan Reed, Eric G. Meyer, Ph.D",
+    "authors": "Ryan Reed, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2016",
     "category": "Orthopedics & Implants",
@@ -745,7 +821,7 @@ window.EBL_DATA = {
     "id": "poster-19",
     "filename": "Meyer_ASB2025_SustainabilityBiomechanicsPoster.pdf",
     "title": "Sustainability & Entrepreneurial Mindset in Biomechanics Education",
-    "authors": "Eric G. Meyer PhD",
+    "authors": "Eric G. Meyer, PhD",
     "advisors": "American Society of Biomechanics (ASB)",
     "year": "2025",
     "category": "EML & Pedagogy",
@@ -771,7 +847,7 @@ window.EBL_DATA = {
     "id": "poster-21",
     "filename": "Meyer_WCB2018_Poster.pdf",
     "title": "Computational and Experimental Modeling of Impact Attenuation in Sports Surfaces",
-    "authors": "Eric G. Meyer PhD, EBL Sports Biomechanics Group",
+    "authors": "Eric G. Meyer, PhD, EBL Sports Biomechanics Group",
     "advisors": "World Congress of Biomechanics",
     "year": "2018",
     "category": "Biomechanics & Injury",
@@ -797,7 +873,7 @@ window.EBL_DATA = {
     "id": "poster-23",
     "filename": "Open2015 Poster_EGM.pdf",
     "title": "Entrepreneurship in Small Doses: Integrating EML Modules Across BME Courses",
-    "authors": "Mansoor Nasir PhD, Eric G. Meyer PhD",
+    "authors": "Mansoor Nasir PhD, Eric G. Meyer, PhD",
     "advisors": "VentureWell OPEN Conference",
     "year": "2015",
     "category": "EML & Pedagogy",
@@ -823,7 +899,7 @@ window.EBL_DATA = {
     "id": "poster-25",
     "filename": "Reseach Day 2023_OpenCap.pdf",
     "title": "Validation of OpenCap Markerless Motion Capture vs. Optical Motion Tracking",
-    "authors": "EBL Biomechanics Research Group, Eric G. Meyer PhD",
+    "authors": "EBL Biomechanics Research Group, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2023",
     "category": "Wearables & Sensing",
@@ -836,7 +912,7 @@ window.EBL_DATA = {
     "id": "poster-26",
     "filename": "ResearchDayPoster KneeSleeveWearable.pdf",
     "title": "A Knee Movement Monitoring Wearable Device for Real-Time Joint Telemetry",
-    "authors": "Alexis Snider, Evan Szabo, Eric G. Meyer PhD",
+    "authors": "Alexis Snider, Evan Szabo, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2019",
     "category": "Wearables & Sensing",
@@ -875,7 +951,7 @@ window.EBL_DATA = {
     "id": "poster-29",
     "filename": "Salvatore Brauer EMG Sensor Poster 2023_EGM1.pdf",
     "title": "Wireless Surface EMG Sensor System for Targeted Muscular Rehabilitation",
-    "authors": "Salvatore Brauer, Eric G. Meyer PhD",
+    "authors": "Salvatore Brauer, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2023",
     "category": "Wearables & Sensing",
@@ -966,7 +1042,7 @@ window.EBL_DATA = {
     "id": "poster-36",
     "filename": "WashMeyer_MSBME_ResearchDay2022_WearableIMU_Poster.pdf",
     "title": "Integrating Wireless Wearable IMUs with OpenSim Biomechanical Musculoskeletal Modeling",
-    "authors": "Joshua Wash, Eric G. Meyer PhD",
+    "authors": "Joshua Wash, Eric G. Meyer, PhD",
     "advisors": "Eric G. Meyer, PhD",
     "year": "2022",
     "category": "Wearables & Sensing",
@@ -982,10 +1058,12 @@ window.EBL_DATA = {
     "h_index": 25,
     "peer_reviewed_count": 44,
     "books_count": 2,
-    "scholar_url": "http://scholar.google.com/citations?user=3SbYkskAAAAJ",
+    "scholar_url": "https://scholar.google.com/citations?user=3SbYkskAAAAJ",
     "researchgate_url": "https://www.researchgate.net/profile/Eric-Meyer-9",
     "orcid_url": "https://orcid.org/0000-0002-7477-6050",
-    "linkedin_url": "https://www.linkedin.com/in/eric-meyer-949a90b/"
+    "linkedin_url": "https://www.linkedin.com/in/eric-meyer-949a90b/",
+    "presentations_count": 61,
+    "abstracts_count": 73
   },
   "books": [
     {
@@ -1002,7 +1080,7 @@ window.EBL_DATA = {
       "citation": "Meyer EG. Disruptive Biotechnology: Past and Future Promises of Biomedical Engineering and Wearables. LTU Research Day Presidential Colloquium Booklet. 2023. DOI: 10.13140/RG.2.2.21335.24484.",
       "year": "2023",
       "type": "Colloquium Monograph",
-      "link": "http://dx.doi.org/10.13140/RG.2.2.21335.24484"
+      "link": "https://doi.org/10.13140/RG.2.2.21335.24484"
     }
   ],
   "publications": [
@@ -1032,7 +1110,7 @@ window.EBL_DATA = {
       "citation": "Lewis L, Jaussen P, Scrivener M, Shargel D, Meyer E, Delogu F, Shamir L, Collins S. Frankenstein 200 Years Later: Chemistry, Literature and Pop Culture. J Chem Education 24;1-4:2019.",
       "year": "2019",
       "citations": 0,
-      "link": "http://chemeducator.org/bibs/0024001/24190162.html"
+      "link": "https://doi.org/10.1333/s00897192882a"
     },
     {
       "number": 40,
@@ -1043,9 +1121,9 @@ window.EBL_DATA = {
     },
     {
       "number": 39,
-      "citation": "Shimokochi Y, Ambegaonkar JP, Meyer EG. Changing sagittal-plane landing styles modulates impact and tibiofemoral force magnitude and directions relative to the tibia . J Athletic Training 2016 doi:",
+      "citation": "Shimokochi Y, Ambegaonkar JP, Meyer EG. Changing sagittal-plane landing styles modulates impact and tibiofemoral force magnitude and directions relative to the tibia. J Athletic Training 2016 doi: 10.4085/1062-6050-51.10.15 *Citations = 41",
       "year": "2016",
-      "citations": 0,
+      "citations": 41,
       "link": "https://doi.org/10.4085/1062-6050-51.10.15"
     },
     {
@@ -1123,18 +1201,18 @@ window.EBL_DATA = {
       "citation": "Wei F, Post JM, Braman JE, Meyer EG, Powell JW, Haut RC. Eversion during external rotation of the human cadaver foot produces high ankle sprains. J Orthop Res. 2012;30(9):1423-1429. *Citations = 41",
       "year": "2012",
       "citations": 41,
-      "link": "https://doi.org/10.1115/1.4005695"
+      "link": "https://doi.org/10.1002/jor.22085"
     },
     {
       "number": 27,
       "citation": "Wei F, Meyer EG, Braman JE, Powell JW, Haut RC. Rotational stiffness of football shoes influences talus motion during external rotation of the foot. J Biomech Eng. 2012; 134(041002): 1-7. *Citations = 16",
       "year": "2012",
       "citations": 16,
-      "link": "https://doi.org/10.1115/1.4005694"
+      "link": "https://doi.org/10.1115/1.4005695"
     },
     {
       "number": 26,
-      "citation": "Meyer EG, Buckley CT, Kelly DJ. The influence of construct scale on the functional properties of cartilaginous tissues engineered using bone -marrow derived mesenchymal stem c ells. Tissue Eng. 2012; 18(3 -4): 382-396. *Citations = 42",
+      "citation": "Meyer EG, Buckley CT, Kelly DJ. The influence of construct scale on the functional properties of cartilaginous tissues engineered using bone-marrow derived mesenchymal stem cells. Tissue Eng. 2012; 18(3-4): 382-396. *Citations = 42",
       "year": "2012",
       "citations": 42,
       "link": "https://doi.org/10.1089/ten.tea.2011.0145"
@@ -1179,42 +1257,42 @@ window.EBL_DATA = {
       "citation": "Wei F, Villwock MR, Meyer EG, Powell JW, Haut RC. A biomechanical investigation of ankle injury under external foot rotation in the human cadaver. J Biomech Eng. 2010; 132(091001): 1-4. *Citations = 60",
       "year": "2010",
       "citations": 60,
-      "link": "https://doi.org/10.1016/j.jbiomech.2010.05.025"
+      "link": "https://doi.org/10.1115/1.4002025"
     },
     {
       "number": 19,
       "citation": "Meyer EG, Villwock MR, Powell JW, Fouty AJ, Haut RC. Rotational injuries of the lower extremity and the use of an in situ risk assessment tool for rotational traction. STARSS Conf Proc 2010.",
       "year": "2010",
       "citations": 0,
-      "link": "https://doi.org/10.1007/s10439-010-0087-8"
+      "link": "https://www.researchgate.net/publication/233641308_ROTATIONAL_INJURIES_OF_THE_LOWER_EXTREMITY_AND_THE_USE_OF_AN_IN_SITU_RISK_ASSESSMENT_TOOL_FOR_ROTATIONAL_TRACTION"
     },
     {
       "number": 18,
       "citation": "Isaac DI, Meyer EG, Kopke KS, Haut RC. Chronic changes in the rabbit tibial plateau following blunt trauma to the constrained tibiofemoral joint. J Biomech. 2010;43:1682-8. *Citations = 38",
       "year": "2010",
       "citations": 38,
-      "link": "https://doi.org/10.1089/ten.teb.2009.0435"
+      "link": "https://doi.org/10.1016/j.jbiomech.2010.03.001"
     },
     {
       "number": 17,
       "citation": "Isaac DI, Meyer EG, Haut RC. Development of a traumatic anterior cruciate ligament and meniscal rupture model with a pilot in vivo study. J Biomech Eng. 2010; 132(064501):1-4. *Citations = 27",
       "year": "2010",
       "citations": 27,
-      "link": "https://doi.org/10.1002/jor.21040"
+      "link": "https://doi.org/10.1115/1.4001111"
     },
     {
       "number": 16,
       "citation": "Meyer EG, Villwock MR, Haut RC. Osteochondral microdamage from valgus bending of the human knee. Clin Biomech. 2009;24(7):577-582.",
       "year": "2009",
       "citations": 0,
-      "link": "https://doi.org/10.1016/j.clinbiomech.2009.10.009"
+      "link": "https://doi.org/10.1016/j.clinbiomech.2009.05.006"
     },
     {
       "number": 15,
       "citation": "Villwock MR, Meyer EG, Powell JW, Haut RC. Development and evaluation of a surrogate ankle for use with a rotational traction measurement apparatus. J Sports Eng Tech. 2009;223(4):151-158. *Citations = 8 ",
       "year": "2009",
       "citations": 8,
-      "link": "https://doi.org/10.1115/1.3197368"
+      "link": "https://doi.org/10.1243/17543371JSET45"
     },
     {
       "number": 14,
@@ -1225,7 +1303,7 @@ window.EBL_DATA = {
     },
     {
       "number": 13,
-      "citation": "Dejardin LM, Guillou RP, Ting D, Sinnott MT, Meyer EG, Haut RC. Effect of bending direction on the mechanical behavior of interlocking nail systems. Vet Comp Orthop Trauma. 2009;22(4):264 -269. *Citations = 37",
+      "citation": "Dejardin LM, Guillou RP, Ting D, Sinnott MT, Meyer EG, Haut RC. Effect of bending direction on the mechanical behavior of interlocking nail systems. Vet Comp Orthop Trauma. 2009;22(4):264-269. *Citations = 37",
       "year": "2009",
       "citations": 37,
       "link": "https://doi.org/10.3415/VCOT-08-07-0063"
@@ -1239,14 +1317,14 @@ window.EBL_DATA = {
     },
     {
       "number": 11,
-      "citation": "Villwock MR, Meyer EG, Powell JW, Fouty AJ, Haut R C. Football playing surface components and shoe designs may affect lower extremity injury risk potential: An in situ torsional resistance assessment. Am J Sports Med. 2009;37(3):518-525. *Citations = 224",
+      "citation": "Villwock MR, Meyer EG, Powell JW, Fouty AJ, Haut RC. Football playing surface components and shoe designs may affect lower extremity injury risk potential: An in situ torsional resistance assessment. Am J Sports Med. 2009;37(3):518-525. *Citations = 224",
       "year": "2009",
       "citations": 224,
       "link": "https://doi.org/10.1177/0363546508328108"
     },
     {
       "number": 10,
-      "citation": "Meyer EG and Haut RC. Anterior cruciate ligament injury induced by internal tibial torsion of tibiof emoral compression. J Biomech. 2008;41:3377-3383. *Citations = 298",
+      "citation": "Meyer EG and Haut RC. Anterior cruciate ligament injury induced by internal tibial torsion of tibiofemoral compression. J Biomech. 2008;41:3377-3383. *Citations = 298",
       "year": "2008",
       "citations": 298,
       "link": "https://doi.org/10.1016/j.jbiomech.2008.08.026"
@@ -1260,59 +1338,223 @@ window.EBL_DATA = {
     },
     {
       "number": 8,
-      "citation": "Meyer EG, Baumer TG, Slade J, Smith WE, Haut R C. Tibio-femoral contact pressures and osteochondral microtrauma during ACL rupture due to excessive compressive loading and internal torque of the human knee. Am J Sports Med. 2008;36:1966-1977. *Citations = 155",
+      "citation": "Meyer EG, Baumer TG, Slade J, Smith WE, Haut RC. Tibio-femoral contact pressures and osteochondral microtrauma during ACL rupture due to excessive compressive loading and internal torque of the human knee. Am J Sports Med. 2008;36:1966-1977. *Citations = 155",
       "year": "2008",
       "citations": 155,
-      "link": "https://doi.org/10.1115/1.2898734"
+      "link": "https://doi.org/10.1177/0363546508318046"
     },
     {
       "number": 7,
-      "citation": "Guillou RP, Frank JD, Sinnott MT, Meyer EG, Haut RC, Dejardin LM. Biomechanical evaluations of medial plating for pantarsal arthrodesis: Comparative in vitro study in dogs. Am J Vet Res. 2008;69(11):1406-",
+      "citation": "Guillou RP, Frank JD, Sinnott MT, Meyer EG, Haut RC, Dejardin LM. Biomechanical evaluations of medial plating for pantarsal arthrodesis: Comparative in vitro study in dogs. Am J Vet Res. 2008;69(11):1406-1412. *Citations = 13",
       "year": "2008",
-      "citations": 0,
-      "link": "https://doi.org/10.1115/1.2401185"
+      "citations": 13,
+      "link": "https://doi.org/10.2460/ajvr.69.11.1406"
     },
     {
       "number": 6,
-      "citation": "Hansen M, Long L, Wertheimer S, Meyer EG, Haut RC. Syndesmosis fixation: Analysis of shear stress via axial load on 3.5mm and 4.5mm quadricortical syndesmotic screws. J Foot Ankle Surg. 2006;45(2):65-",
+      "citation": "Hansen M, Long L, Wertheimer S, Meyer EG, Haut RC. Syndesmosis fixation: Analysis of shear stress via axial load on 3.5mm and 4.5mm quadricortical syndesmotic screws. J Foot Ankle Surg. 2006;45(2):65-69. *Citations = 132",
       "year": "2006",
-      "citations": 0,
-      "link": "https://doi.org/10.1016/j.jbiomech.2005.10.038"
+      "citations": 132,
+      "link": "https://doi.org/10.1053/j.jfas.2005.12.004"
     },
     {
       "number": 5,
       "citation": "Meyer EG, Haut RC. Excessive compression of the human tibio-femoral joint causes ACL rupture before bone fracture. J Biomech. 2005; 38(11):2311-2316. *Citations = 184",
       "year": "2005",
       "citations": 184,
-      "link": "https://doi.org/10.1016/j.jbiomech.2004.10.004"
+      "link": "https://doi.org/10.1016/j.jbiomech.2004.10.003"
     },
     {
       "number": 4,
-      "citation": "Von Pfeil D, Dejardin L M, Meyer EG, Weerts R, Decamp C, Haut R C. Biomechanical comparison of an interlocking nail and a plate-rod combination; An in vitro analysis in a canine fracture model. Am J Vet Res. 2005; 66(9):1536-1543. *Citations = 67",
+      "citation": "Von Pfeil D, Dejardin LM, Meyer EG, Weerts R, Decamp C, Haut RC. Biomechanical comparison of an interlocking nail and a plate-rod combination; An in vitro analysis in a canine fracture model. Am J Vet Res. 2005; 66(9):1536-1543. *Citations = 67",
       "year": "2005",
       "citations": 67,
-      "link": "https://doi.org/10.1055/s-0038-1632976"
+      "link": "https://doi.org/10.2460/ajvr.2005.66.1536"
     },
     {
       "number": 3,
       "citation": "Kirsch J, Dejardin LM, Meyer EG, Decamp C, Haut RC. Effect of Intramedullary Pin-plate combination on the mechanical properties of pantarsal arthrodesis; A comparative in vitro analysis in dogs. Am J Vet Res. 2005; 66(1): 125-131. *Citations = 21",
       "year": "2005",
       "citations": 21,
-      "link": "https://doi.org/10.1115/1.1824128"
+      "link": "https://doi.org/10.2460/ajvr.2005.66.125"
     },
     {
       "number": 2,
       "citation": "Meyer EG, Sinnott MT, Jayaraman GS, Smith WE, Haut RC. The effect of biaxial impact on the 90\u00b0 flexed human knee joint stability and injury tolerance. Stapp Car Crash Conf J. 2004; 48: 53-70. *Citations = 10",
       "year": "2004",
       "citations": 10,
-      "link": "https://doi.org/10.1115/1.1762896"
+      "link": "https://doi.org/10.4271/2004-22-0003"
     },
     {
       "number": 1,
       "citation": "Meyer EG, Haut RC. The effect of knee impact angle on tolerance to rigid impacts. Stapp Car Crash Conf J. 2003; 74: 1-20. *Citations = 38",
       "year": "2003",
       "citations": 38,
-      "link": "https://doi.org/10.1055/s-0038-1632731"
+      "link": "https://doi.org/10.4271/2003-22-0001"
+    }
+  ],
+  "recentAbstracts": [
+    {
+      "number": 1,
+      "citation": "Meyer EG. Innovation Focused Education in Biomechanics: Applying Technology Revolutions to Enhance Learning and Create Stakeholder Value. ASEE Annual Conference Proc, 2027 (in preparation).",
+      "year": "2027",
+      "venue": "ASEE Annual Conference",
+      "status": "In Preparation"
+    },
+    {
+      "number": 2,
+      "citation": "Meyer EG, Peponis J, Ulaszek A, He G, Jiang H, Li Y. An Innovation Focused Reframing of the Biomedical Engineering Curriculum: Moving from Scarcity to Abundance for Professional Character Development. ASEE Annual Conference Proc, 2027 (in preparation).",
+      "year": "2027",
+      "venue": "ASEE Annual Conference",
+      "status": "In Preparation"
+    },
+    {
+      "number": 3,
+      "citation": "Li Y, Peponis J, Jiang H, He G, Meyer EG. WIP: Essential Skills in Biomedical Engineering. ASEE Annual Conference Proc, 2026.",
+      "year": "2026",
+      "venue": "ASEE Annual Conference",
+      "status": "Published Proceeding"
+    },
+    {
+      "number": 4,
+      "citation": "Choudhari A, Meyer EG. Magic Mirror: Design of a Computer Vision-Based Biomechanical Interface. BMES Conf. San Diego, CA, 2025.",
+      "year": "2025",
+      "venue": "BMES Annual Meeting",
+      "status": "Peer-Reviewed Abstract"
+    },
+    {
+      "number": 5,
+      "citation": "Meyer EG. Sustainability Framework Applied to Biomechanics Course Modules to Motivate Opportunities and Collaboration. Am Soc Biomech Conf. Pittsburgh, PA, 2025.",
+      "year": "2025",
+      "venue": "ASB Annual Meeting",
+      "status": "Peer-Reviewed Abstract"
+    },
+    {
+      "number": 6,
+      "citation": "Carpenter C, Smythe A, Huschke T, Dean H, Meyer EG. Impact360 Collar for Head Impact Risk Assessment. Am Soc Biomech Conf. Pittsburgh, PA, 2025.",
+      "year": "2025",
+      "venue": "ASB Annual Meeting",
+      "status": "Peer-Reviewed Abstract"
+    },
+    {
+      "number": 7,
+      "citation": "Scagnetti D, Fuhrnamm J, Robinson S, Drvodelic A, Meyer EG. Design of a Concussion Recovery Device. Am Soc Biomech Conf. Pittsburgh, PA, 2025.",
+      "year": "2025",
+      "venue": "ASB Annual Meeting",
+      "status": "Peer-Reviewed Abstract"
+    }
+  ],
+  "invitedTalks": [
+    {
+      "number": 1,
+      "title": "Functional Biomechanics: How Technology Advancements Can Prevent Injuries and Improve Performance",
+      "citation": "Functional Biomechanics: How Technology Advancements Can Prevent Injuries and Improve Performance. LTU College of Engineering Research Seminar. November 20, 2026: Southfield, MI (Invited).",
+      "date": "Nov 20, 2026",
+      "venue": "LTU College of Engineering",
+      "badge": "Invited Seminar",
+      "link": "#featured-post",
+      "linkLabel": "View Seminar Post & Slides"
+    },
+    {
+      "number": 2,
+      "title": "Explainable AI for Educators: Engaging Students and Inspiring Entrepreneurial Mindsets",
+      "citation": "Explainable AI for Educators: Engaging Students and Inspiring Entrepreneurial Mindsets. KEEN National Conference. January 24, 2026: Oklahoma City, OK.",
+      "date": "Jan 24, 2026",
+      "venue": "KEEN National Conference",
+      "badge": "National Workshop",
+      "link": "https://engineeringunleashed.com/card/5797",
+      "linkLabel": "KEEN Card #5797"
+    },
+    {
+      "number": 3,
+      "title": "Applications of AI for Engineering, Science and Writing",
+      "citation": "Applications of AI for Engineering, Science and Writing. LTU Assessment Day. September 16, 2025: Southfield, MI (Invited).",
+      "date": "Sept 16, 2025",
+      "venue": "LTU Assessment Day",
+      "badge": "Invited Talk",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "number": 4,
+      "title": "Tasting Science Seminar",
+      "citation": "Tasting Science Seminar. MSU Pharmacology and Toxicology Club. September 16, 2025: East Lansing, MI (Invited).",
+      "date": "Sept 16, 2025",
+      "venue": "Michigan State University",
+      "badge": "Invited Seminar",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "number": 5,
+      "title": "Opportunities in Biotechnology: From Medical Devices to Wearable Technologies",
+      "citation": "Opportunities in Biotechnology: From Medical Devices to Wearable Technologies. Industrial Engineering Research Seminar. March 19, 2025: University of Michigan-Dearborn, MI (Invited).",
+      "date": "Mar 19, 2025",
+      "venue": "UM-Dearborn",
+      "badge": "Invited Seminar",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "number": 6,
+      "title": "Using Simulation-Based Active Learning (SAL) and Course-Based Research Experiences (CRE) to Motivate Student Engagement, Technical Concepts, Laboratory Skills and Teamwork",
+      "citation": "Using Simulation-Based Active Learning (SAL) and Course-Based Research Experiences (CRE) to Motivate Student Engagement, Technical Concepts, Laboratory Skills and Teamwork. LTU Research Day. April 2024: Southfield, MI.",
+      "date": "April 2024",
+      "venue": "LTU Research Day",
+      "badge": "Conference Talk",
+      "link": "#pillars",
+      "linkLabel": "SAL Framework"
+    },
+    {
+      "number": 7,
+      "title": "Driver Biomechanics & Monitoring",
+      "citation": "Driver Biomechanics & Monitoring. Ford Motor Co. Cabin Systems Research & Development Group Seminar. July 25, 2023: Dearborn, MI (Invited).",
+      "date": "July 25, 2023",
+      "venue": "Ford Motor Co. R&D",
+      "badge": "Industry Invited",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "number": 8,
+      "title": "Disruptive Biotechnology: Past and Future Promises of Biomedical Engineering and Wearables",
+      "citation": "Disruptive Biotechnology: Past and Future Promises of Biomedical Engineering and Wearables. LTU Research Day Presidential Colloquium. April 21, 2023: Southfield, MI (Invited).",
+      "date": "Apr 21, 2023",
+      "venue": "Presidential Colloquium",
+      "badge": "Keynote Address",
+      "link": "DisruptiveBiotechSeminar_Book.pdf",
+      "linkLabel": "Colloquium Booklet (PDF)"
+    }
+  ],
+  "outreach": [
+    {
+      "title": "KEEN Undergraduate Research: Excite and Engage Students to Explore",
+      "citation": "Featured educator and laboratory showcase in the Kern Entrepreneurial Engineering Network (KEEN) Undergraduate Research initiative and 'What is Research?' student engagement video.",
+      "year": "KEEN Outreach",
+      "links": [
+        {
+          "label": "KEEN Undergraduate Research",
+          "url": "https://engineeringunleashed.com/undergraduate-research",
+          "icon": "bi-box-arrow-up-right"
+        },
+        {
+          "label": "Watch 'What is Research?' Video",
+          "url": "https://www.youtube.com/watch?v=wOkVx4Cswdo",
+          "icon": "bi-youtube"
+        }
+      ]
+    },
+    {
+      "title": "Footwear Properties and Football Injuries",
+      "citation": "Wei F and Meyer EG. Footwear Properties and Football Injuries. Lower Extremity Review Magazine, Feb 2013; 39-43.",
+      "year": "2013",
+      "links": [
+        {
+          "label": "Read Article in Lower Extremity Review",
+          "url": "https://lermagazine.com/article/footwear-properties-and-football-injuries",
+          "icon": "bi-journal-richtext"
+        }
+      ]
     }
   ]
 }

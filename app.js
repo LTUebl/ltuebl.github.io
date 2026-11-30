@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPosters(data.posters || []);
   renderPublications(data.publications || {});
   
+  // Initialize Featured Seminar Carousel & Video Chapter Controls
+  initFeaturedPost();
+  
   // Initialize Filter & Search Listeners
   initFiltersAndSearch();
   
@@ -139,6 +142,142 @@ function renderPosters(posters) {
   `).join('');
 }
 
+// Initialize Featured Seminar 8-Slide Highlight Carousel & History Video Controls
+function initFeaturedPost() {
+  const slides = [
+    { src: 'seminars/coe_slide_01.jpg', label: 'Slide 1', caption: 'Slide 1 / 44 \u00b7 Functional Biomechanics Seminar Title' },
+    { src: 'seminars/coe_slide_03.jpg', label: 'Slide 3', caption: 'Slide 3 / 44 \u00b7 Four Pillars of LTU EBL & WTIC' },
+    { src: 'seminars/coe_slide_13.jpg', label: 'Slide 13', caption: 'Slide 13 / 44 \u00b7 Multi-Modal Ankle & Knee Sports Injury Models' },
+    { src: 'seminars/coe_slide_20.jpg', label: 'Slide 20', caption: 'Slide 20 / 44 \u00b7 OpenCap & OpenSim Jump-Landing Muscle Forces' },
+    { src: 'seminars/coe_slide_21.jpg', label: 'Slide 21', caption: 'Slide 21 / 44 \u00b7 OpenLESS Automated 19-Criteria ACL Risk Screening' },
+    { src: 'seminars/coe_slide_27.jpg', label: 'Slide 27', caption: 'Slide 27 / 44 \u00b7 Wearable Tech Design Studio & AI Circuit Diagramming' },
+    { src: 'seminars/coe_slide_28.jpg', label: 'Slide 28', caption: 'Slide 28 / 44 \u00b7 VolleySense Forearm Impact Wearable Simulator' },
+    { src: 'seminars/coe_slide_44.jpg', label: 'Slide 44', caption: 'Slide 44 / 44 \u00b7 Live Demo: XIAO Dual-IMU 3D Knee Kinematics' }
+  ];
+
+  const imgEl = document.getElementById('coeSlideImg');
+  const captionEl = document.getElementById('coeSlideCaption');
+  const counterEl = document.getElementById('coeSlideCounter');
+  const dotsContainer = document.getElementById('coeSlideDots');
+  const prevBtn = document.getElementById('coeSlidePrev');
+  const nextBtn = document.getElementById('coeSlideNext');
+
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+    const item = slides[currentSlide];
+    if (imgEl) {
+      imgEl.src = item.src;
+      imgEl.alt = item.caption;
+    }
+    if (captionEl) captionEl.textContent = item.caption;
+    if (counterEl) counterEl.textContent = `${currentSlide + 1} / ${slides.length}`;
+    if (dotsContainer) {
+      dotsContainer.querySelectorAll('.slide-pill-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === currentSlide);
+        btn.setAttribute('aria-selected', idx === currentSlide ? 'true' : 'false');
+      });
+    }
+  }
+
+  if (dotsContainer) {
+    dotsContainer.innerHTML = slides.map((s, idx) => `
+      <button type="button" class="slide-pill-btn ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" title="${s.caption}" data-slide-idx="${idx}">
+        ${s.label}
+      </button>
+    `).join('');
+
+    dotsContainer.querySelectorAll('.slide-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-slide-idx') || '0', 10);
+        showSlide(idx);
+      });
+    });
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+
+  // History of Biomechanics Video Track Switcher & 6-Act Chapter Seek
+  const video = document.getElementById('historyBiomechVideo');
+  const sourceEl = document.getElementById('historyBiomechSource');
+  const trackBtns = document.querySelectorAll('.track-switch-btn');
+  const chapterBtns = Array.from(document.querySelectorAll('#historyChapterPills .chapter-pill-btn'));
+
+  if (video) {
+    trackBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const newSrc = btn.getAttribute('data-video-src');
+        if (!newSrc || btn.classList.contains('active')) return;
+
+        const savedTime = video.currentTime || 0;
+        const wasPlaying = !video.paused && !video.ended;
+
+        trackBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (sourceEl) sourceEl.src = newSrc;
+        video.src = newSrc;
+        video.load();
+
+        const restorePlayback = () => {
+          try {
+            if (savedTime > 0 && (!video.duration || savedTime < video.duration)) {
+              video.currentTime = savedTime;
+            }
+          } catch (_) {}
+          if (wasPlaying) {
+            video.play().catch(() => {});
+          }
+        };
+
+        if (video.readyState >= 1) {
+          restorePlayback();
+        } else {
+          video.addEventListener('loadedmetadata', restorePlayback, { once: true });
+        }
+      });
+    });
+
+    chapterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTime = parseFloat(btn.getAttribute('data-seek') || '0');
+        chapterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const seekAndPlay = () => {
+          try {
+            video.currentTime = targetTime;
+          } catch (_) {}
+          video.play().catch(() => {});
+        };
+
+        if (video.readyState >= 1) {
+          seekAndPlay();
+        } else {
+          video.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+          video.load();
+        }
+      });
+    });
+
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime || 0;
+      let activeIdx = 0;
+      chapterBtns.forEach((btn, idx) => {
+        const mark = parseFloat(btn.getAttribute('data-seek') || '0');
+        if (t >= mark - 0.15) {
+          activeIdx = idx;
+        }
+      });
+      chapterBtns.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === activeIdx);
+      });
+    });
+  }
+}
+
 // Render Publications with Verified CV Links
 function renderPublications(pubsObj) {
   const container = document.getElementById('publicationsList');
@@ -146,13 +285,16 @@ function renderPublications(pubsObj) {
   
   const pubs = pubsObj.publications || [];
   const books = pubsObj.books || [];
+  const recentAbstracts = pubsObj.recentAbstracts || [];
+  const invitedTalks = pubsObj.invitedTalks || [];
+  const outreach = pubsObj.outreach || [];
   
   let html = '';
   
-  // Books & Monograph Highlight
+  // 1. Books & Research Monographs
   if (books.length > 0) {
     html += `
-      <div style="margin-bottom: 24px;">
+      <div style="margin-bottom: 28px;">
         <h4 style="font-size: 1.15rem; margin-bottom: 14px; color: var(--primary);">
           <i class="bi bi-book-half"></i> Books &amp; Research Monographs
         </h4>
@@ -164,7 +306,7 @@ function renderPublications(pubsObj) {
                 <p class="pub-citation-text">${b.citation}</p>
                 <div class="pub-badge-row">
                   <span class="pub-chip">${b.type}</span>
-                  <span class="pub-chip">${b.year}</span>
+                  <span class="pub-chip"><i class="bi bi-calendar3"></i> ${b.year}</span>
                   ${b.link ? `<a href="${b.link}" target="_blank" rel="noopener noreferrer" class="link-chip" style="font-size:0.78rem; font-weight:700; color:var(--primary);"><i class="bi bi-box-arrow-up-right"></i> Publisher &amp; DOI Link</a>` : ''}
                 </div>
               </div>
@@ -174,11 +316,114 @@ function renderPublications(pubsObj) {
       </div>
     `;
   }
+
+  // 2. Recent Conference Proceedings & Abstracts in Preparation (2025-2027)
+  if (recentAbstracts.length > 0) {
+    html += `
+      <div style="margin-bottom: 28px;">
+        <h4 style="font-size: 1.15rem; margin-bottom: 14px; color: var(--primary);">
+          <i class="bi bi-journal-plus"></i> Recent Conference Proceedings &amp; Abstracts in Preparation (2025&ndash;2027)
+        </h4>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          ${recentAbstracts.map((a, idx) => {
+            const isPrep = (a.status || '').toLowerCase().includes('prep');
+            const isPub = (a.status || '').toLowerCase().includes('published');
+            const statusStyle = isPrep
+              ? 'background:rgba(0, 121, 194, 0.12); color:var(--accent); border-color:rgba(0, 121, 194, 0.35);'
+              : (isPub ? 'background:rgba(0, 45, 98, 0.1); color:var(--primary); border-color:rgba(0, 45, 98, 0.3);' : '');
+            return `
+              <div class="pub-item" data-year="${a.year || ''}">
+                <span class="pub-number">${a.number || idx + 1}.</span>
+                <div style="flex-grow: 1;">
+                  <p class="pub-citation-text">${a.citation || a.title || ''}</p>
+                  <div class="pub-badge-row">
+                    ${a.year ? `<span class="pub-chip"><i class="bi bi-calendar3"></i> ${a.year}</span>` : ''}
+                    ${a.venue ? `<span class="pub-chip"><i class="bi bi-building"></i> ${a.venue}</span>` : ''}
+                    ${a.status ? `<span class="pub-chip" style="${statusStyle}"><i class="bi bi-check2-square"></i> ${a.status}</span>` : ''}
+                    ${a.link ? `<a href="${a.link}" ${a.link.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="link-chip" style="font-size:0.78rem; font-weight:700; color:var(--primary);"><i class="bi bi-box-arrow-up-right"></i> ${a.linkLabel || 'View Paper'}</a>` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. Selected Invited Seminars & Formal Presentations (2023-2026)
+  if (invitedTalks.length > 0) {
+    html += `
+      <div style="margin-bottom: 28px;">
+        <h4 style="font-size: 1.15rem; margin-bottom: 14px; color: var(--primary);">
+          <i class="bi bi-mic-fill"></i> Selected Invited Seminars &amp; Formal Presentations (2023&ndash;2026)
+        </h4>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          ${invitedTalks.map(t => {
+            const isInternal = (t.link || '').startsWith('#');
+            return `
+              <div class="pub-item">
+                <span class="pub-number" style="color: var(--accent);"><i class="bi bi-easel2-fill"></i></span>
+                <div style="flex-grow: 1;">
+                  <p class="pub-citation-text">${t.citation || t.title || ''}</p>
+                  <div class="pub-badge-row">
+                    ${t.date ? `<span class="pub-chip"><i class="bi bi-calendar-event"></i> ${t.date}</span>` : ''}
+                    ${t.venue ? `<span class="pub-chip"><i class="bi bi-geo-alt"></i> ${t.venue}</span>` : ''}
+                    ${t.badge ? `<span class="pub-chip" style="color:var(--primary); border-color:rgba(0, 45, 98, 0.25);"><i class="bi bi-award"></i> ${t.badge}</span>` : ''}
+                    ${t.link ? `<a href="${t.link}" ${isInternal ? '' : 'target="_blank" rel="noopener noreferrer"'} class="link-chip" style="font-size:0.78rem; font-weight:700; color:var(--primary); background:#FFFFFF; border-color:var(--primary);"><i class="bi ${isInternal ? 'bi-arrow-up-right-circle' : 'bi-box-arrow-up-right'}"></i> ${t.linkLabel || 'View Resource'}</a>` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. Outreach & Public Scholarship
+  if (outreach.length > 0) {
+    html += `
+      <div style="margin-bottom: 28px;">
+        <h4 style="font-size: 1.15rem; margin-bottom: 14px; color: var(--primary);">
+          <i class="bi bi-broadcast-pin"></i> Outreach &amp; Public Scholarship
+        </h4>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          ${outreach.map(o => {
+            const itemLinks = Array.isArray(o.links)
+              ? o.links
+              : (o.link ? [{ label: o.linkLabel || 'Open Resource', url: o.link, icon: 'bi-box-arrow-up-right' }] : []);
+            const bodyText = o.title && o.citation && !o.citation.includes(o.title)
+              ? `<strong>${o.title}</strong> &mdash; ${o.citation}`
+              : (o.citation || o.title || '');
+            return `
+              <div class="pub-item">
+                <span class="pub-number" style="color: var(--primary);"><i class="bi bi-globe-americas"></i></span>
+                <div style="flex-grow: 1;">
+                  <p class="pub-citation-text">${bodyText}</p>
+                  <div class="pub-badge-row">
+                    ${o.year ? `<span class="pub-chip">${o.year}</span>` : ''}
+                    ${itemLinks.map(lnk => {
+                      const href = lnk.url || lnk.link || '#';
+                      const label = lnk.label || lnk.linkLabel || lnk.title || 'View Link';
+                      const icon = lnk.icon || 'bi-box-arrow-up-right';
+                      return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="link-chip" style="font-size:0.78rem; font-weight:700; color:var(--primary); background:#FFFFFF; border-color:var(--primary);"><i class="bi ${icon}"></i> ${label}</a>`;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
   
+  // 5. Peer-Reviewed Journal Articles & Conference Proceedings (44)
   html += `
     <div>
       <h4 style="font-size: 1.15rem; margin-bottom: 14px; color: var(--primary);">
-        <i class="bi bi-file-earmark-text"></i> Peer-Reviewed Journal Articles &amp; Conference Proceedings
+        <i class="bi bi-file-earmark-text"></i> Peer-Reviewed Journal Articles &amp; Conference Proceedings (${pubs.length || 44})
       </h4>
       <div style="display: flex; flex-direction: column; gap: 12px;">
         ${pubs.map(p => `
@@ -425,11 +670,24 @@ function openSimModal(url, title, repo) {
   const frame = document.getElementById('simModalFrame');
   const launchBtn = document.getElementById('simModalLaunch');
   const repoBtn = document.getElementById('simModalRepo');
+  const bgVideo = document.getElementById('historyBiomechVideo');
+  
+  if (bgVideo && !bgVideo.paused) {
+    bgVideo.pause();
+  }
   
   if (titleEl) titleEl.textContent = title;
   if (frame) frame.src = url;
   if (launchBtn) launchBtn.href = url;
-  if (repoBtn) repoBtn.href = repo;
+  if (repoBtn) {
+    if (!repo) {
+      repoBtn.style.display = 'none';
+      repoBtn.removeAttribute('href');
+    } else {
+      repoBtn.style.display = 'inline-flex';
+      repoBtn.href = repo;
+    }
+  }
   
   if (modal) modal.classList.add('show');
 }
