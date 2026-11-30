@@ -185,89 +185,6 @@
       border-color: #fbbf24;
     }
 
-    /* Prominent Version 2 Audio/Visual Mode Toggle Switch */
-    .v2-version-bar {
-      background: linear-gradient(90deg, rgba(12, 24, 48, 0.95) 0%, rgba(18, 36, 68, 0.95) 50%, rgba(12, 24, 48, 0.95) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: var(--radius-lg);
-      padding: 0.85rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.14);
-    }
-
-    .v2-version-info {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .v2-tag-pill {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.65);
-      color: #34d399;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .v2-version-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .v2-version-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .v2-toggle-group {
-      display: inline-flex;
-      background: #060b16;
-      padding: 0.28rem;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      gap: 0.35rem;
-      flex-wrap: wrap;
-    }
-
-    .v2-toggle-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .v2-toggle-btn:hover {
-      color: #ffffff;
-      background: rgba(25, 43, 77, 0.65);
-    }
-
-    .v2-toggle-btn.active {
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: #ffffff;
-      border-color: rgba(56, 189, 248, 0.85);
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45);
-    }
-
     /* Main Container */
     .workspace {
       max-width: 1480px;
@@ -989,35 +906,6 @@
 
   <main class="workspace">
 
-    <!-- Prominent Top Toggle Switch: Version 2A (Voiceover) vs Version 2B (Music + Kinetic Titles Only) -->
-    <section class="v2-version-bar" aria-label="Version 2 Audio Track Selector">
-      <div class="v2-version-info">
-        <span class="v2-tag-pill">V2 Ultra-Minimalist Cinema</span>
-        <span class="v2-version-label">Full-Bleed 1080p Widescreen • Zero Clutter HUD • Real LTU Lab Footage</span>
-        <span class="v2-version-sub" id="activeVersionStatus">Active: Version 2A (Natural 1.0x Voiceover)</span>
-      </div>
-      <div class="v2-toggle-group" role="group" aria-label="Select Video Audio Edition">
-        <button
-          type="button"
-          class="v2-toggle-btn active"
-          id="btnModeVoiceover"
-          data-src="Brief_History_Biomechanics_V2_Voiceover.mp4"
-          aria-pressed="true"
-        >
-          🎙️ Version 2A: Natural 1.0x Voiceover
-        </button>
-        <button
-          type="button"
-          class="v2-toggle-btn"
-          id="btnModeMusicOnly"
-          data-src="Brief_History_Biomechanics_V2_MusicOnly.mp4"
-          aria-pressed="false"
-        >
-          🎵 Version 2B: Music + Kinetic Titles Only
-        </button>
-      </div>
-    </section>
-
     <!-- Video Stage & Synchronized Classroom Transcript -->
     <section class="stage-container" id="presentationStage" aria-label="Video Player and Synchronized Transcript">
       <div class="video-column">
@@ -1031,7 +919,7 @@
           </div>
 
           <video id="introVideo" controls preload="metadata" playsinline poster="../history_biomechanics_poster.jpg" src="Brief_History_Biomechanics_V2_Voiceover.mp4">
-            <source id="introVideoSource" src="Brief_History_Biomechanics_V2_Voiceover.mp4" type="video/mp4" />
+            <source src="Brief_History_Biomechanics_V2_Voiceover.mp4" type="video/mp4" />
             Your browser does not support HTML5 video.
           </video>
         </div>
@@ -1160,62 +1048,8 @@
       const btnFinale = document.getElementById("btnFinale");
       const speedSelect = document.getElementById("speedSelect");
       const btnLoopToggle = document.getElementById("btnLoopToggle");
-      const btnModeVoiceover = document.getElementById("btnModeVoiceover");
-      const btnModeMusicOnly = document.getElementById("btnModeMusicOnly");
-      const introVideoSource = document.getElementById("introVideoSource");
-      const activeVersionStatus = document.getElementById("activeVersionStatus");
 
       const TOTAL_DURATION = 30.0;
-
-      function switchVideoVersion(mode) {
-        const isVO = mode === "vo";
-        const newSrc = isVO
-          ? "Brief_History_Biomechanics_V2_Voiceover.mp4"
-          : "Brief_History_Biomechanics_V2_MusicOnly.mp4";
-        const savedTime = video.currentTime || 0.0;
-        const wasPlaying = !video.paused && !video.ended;
-        const savedRate = video.playbackRate || 1.0;
-
-        if (btnModeVoiceover && btnModeMusicOnly) {
-          btnModeVoiceover.classList.toggle("active", isVO);
-          btnModeVoiceover.setAttribute("aria-pressed", String(isVO));
-          btnModeMusicOnly.classList.toggle("active", !isVO);
-          btnModeMusicOnly.setAttribute("aria-pressed", String(!isVO));
-        }
-        if (activeVersionStatus) {
-          activeVersionStatus.textContent = isVO
-            ? "Active: Version 2A (Natural 1.0x Voiceover)"
-            : "Active: Version 2B (Music + Kinetic Titles Only — Zero AI Voiceover)";
-        }
-
-        if (introVideoSource) {
-          introVideoSource.src = newSrc;
-        }
-        video.src = newSrc;
-        video.load();
-        video.addEventListener("loadedmetadata", function onLoadedMeta() {
-          video.removeEventListener("loadedmetadata", onLoadedMeta);
-          try {
-            video.currentTime = savedTime;
-            video.playbackRate = savedRate;
-          } catch (e) {}
-          if (wasPlaying) {
-            video.play().catch(function () {});
-          }
-          updateUIForTime(savedTime);
-        });
-      }
-
-      if (btnModeVoiceover) {
-        btnModeVoiceover.addEventListener("click", function () {
-          switchVideoVersion("vo");
-        });
-      }
-      if (btnModeMusicOnly) {
-        btnModeMusicOnly.addEventListener("click", function () {
-          switchVideoVersion("music");
-        });
-      }
 
       // 6-Act Structure matching timing_metadata.json and storyboard
       const ACTS = [

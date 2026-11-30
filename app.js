@@ -1,5 +1,5 @@
 // LTU Experimental Biomechanics Laboratory (EBL) Overview Website App Script
-// Interactive rendering, filtering, searching and preview modals
+// Interactive rendering, filtering and searching
 
 document.addEventListener('DOMContentLoaded', () => {
   const data = window.EBL_DATA || {};
@@ -13,14 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPosters(data.posters || []);
   renderPublications(data.publications || {});
   
-  // Initialize Featured Seminar Carousel & Video Chapter Controls
-  initFeaturedPost();
-  
   // Initialize Filter & Search Listeners
   initFiltersAndSearch();
-  
-  // Initialize Modals
-  initModals();
   
   // Initialize Smooth Scrolling & Tab Navigation
   initNavigation();
@@ -44,25 +38,28 @@ function renderSimulations(sims) {
         <span class="sim-card-badge">${sim.badge}</span>
       </div>
       <div class="sim-card-content">
-        <span class="sim-course-tag">${sim.course}</span>
         <h3 class="sim-title">${sim.title}</h3>
         <h4 class="sim-subtitle">${sim.subtitle}</h4>
         <p class="sim-desc">${sim.description}</p>
-        
-        <ul class="sim-features-list">
-          ${sim.features.map(f => `<li><i class="bi bi-check2-circle"></i> ${f}</li>`).join('')}
-        </ul>
-        
+        ${(sim.courseLinks && sim.courseLinks.length) ? `
+          <div class="sim-course-links">
+            ${sim.courseLinks.map(cl => `<a href="${cl.href}" class="course-link-pill"><i class="bi bi-journal-code"></i> ${cl.label}</a>`).join('')}
+          </div>
+        ` : ''}
         <div class="sim-actions">
           <a href="${sim.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-            <i class="bi bi-box-arrow-up-right"></i> Launch Simulation
+            <i class="bi bi-box-arrow-up-right"></i> ${sim.actionLabel || 'Launch Simulation'}
           </a>
-          <button type="button" class="btn btn-outline btn-sm preview-sim-btn" data-url="${sim.url}" data-title="${sim.title}" data-repo="${sim.repo}">
-            <i class="bi bi-play-circle"></i> Embed Preview
-          </button>
-          <a href="${sim.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="View Source on GitHub">
-            <i class="bi bi-github"></i>
-          </a>
+          ${sim.secondaryUrl ? `
+            <a href="${sim.secondaryUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i class="bi bi-file-earmark-slides"></i> ${sim.secondaryLabel || 'Slides (PDF)'}
+            </a>
+          ` : ''}
+          ${sim.repo ? `
+            <a href="${sim.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="View Source on GitHub">
+              <i class="bi bi-github"></i>
+            </a>
+          ` : ''}
         </div>
       </div>
     </article>
@@ -108,31 +105,19 @@ function renderPosters(posters) {
   
   container.innerHTML = posters.map(p => `
     <article class="poster-card" data-category="${p.category}" data-id="${p.id}">
-      <div class="poster-thumbnail-wrap" onclick="openPosterModal('${p.id}')" style="background:#FFFFFF;">
+      <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="poster-thumbnail-wrap" style="background:#FFFFFF; display:block;">
         <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" style="background:#FFFFFF; object-fit:contain;" onerror="this.src='EBL_Research.png'">
-        <div class="poster-hover-overlay">
-          <button type="button" class="poster-overlay-btn" onclick="event.stopPropagation(); openPosterModal('${p.id}')">
-            <i class="bi bi-eye"></i> Quick Preview
-          </button>
-          <a href="${p.pdf}" target="_blank" class="poster-overlay-btn" onclick="event.stopPropagation()">
-            <i class="bi bi-file-earmark-pdf"></i> View PDF
-          </a>
-        </div>
-      </div>
+      </a>
       <div class="poster-content">
-        <div class="poster-meta-row">
-          <span class="poster-category-badge">${p.category}</span>
-          <span class="poster-year">${p.year}</span>
-        </div>
         <h3 class="poster-title">${p.title}</h3>
         <p class="poster-authors"><i class="bi bi-people"></i> ${p.authors}</p>
-        <p class="poster-venue"><i class="bi bi-geo-alt"></i> ${p.venue}</p>
+        <p class="poster-venue"><i class="bi bi-geo-alt"></i> ${p.venue}${p.year ? ` &middot; ${p.year}` : ''}</p>
         <p class="poster-desc">${p.description}</p>
         
         <div class="poster-footer">
-          <button type="button" class="btn btn-outline btn-sm" onclick="openPosterModal('${p.id}')">
-            <i class="bi bi-zoom-in"></i> Preview Poster
-          </button>
+          <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <i class="bi bi-file-earmark-pdf"></i> View PDF
+          </a>
           <a href="${p.pdf}" download class="btn btn-primary btn-sm" title="Download Poster PDF">
             <i class="bi bi-download"></i> Download PDF
           </a>
@@ -140,142 +125,6 @@ function renderPosters(posters) {
       </div>
     </article>
   `).join('');
-}
-
-// Initialize Featured Seminar 8-Slide Highlight Carousel & History Video Controls
-function initFeaturedPost() {
-  const slides = [
-    { src: 'seminars/coe_slide_01.jpg', label: 'Slide 1', caption: 'Slide 1 / 44 \u00b7 Functional Biomechanics Seminar Title' },
-    { src: 'seminars/coe_slide_03.jpg', label: 'Slide 3', caption: 'Slide 3 / 44 \u00b7 Four Pillars of LTU EBL & WTIC' },
-    { src: 'seminars/coe_slide_13.jpg', label: 'Slide 13', caption: 'Slide 13 / 44 \u00b7 Multi-Modal Ankle & Knee Sports Injury Models' },
-    { src: 'seminars/coe_slide_20.jpg', label: 'Slide 20', caption: 'Slide 20 / 44 \u00b7 OpenCap & OpenSim Jump-Landing Muscle Forces' },
-    { src: 'seminars/coe_slide_21.jpg', label: 'Slide 21', caption: 'Slide 21 / 44 \u00b7 OpenLESS Automated 19-Criteria ACL Risk Screening' },
-    { src: 'seminars/coe_slide_27.jpg', label: 'Slide 27', caption: 'Slide 27 / 44 \u00b7 Wearable Tech Design Studio & AI Circuit Diagramming' },
-    { src: 'seminars/coe_slide_28.jpg', label: 'Slide 28', caption: 'Slide 28 / 44 \u00b7 VolleySense Forearm Impact Wearable Simulator' },
-    { src: 'seminars/coe_slide_44.jpg', label: 'Slide 44', caption: 'Slide 44 / 44 \u00b7 Live Demo: XIAO Dual-IMU 3D Knee Kinematics' }
-  ];
-
-  const imgEl = document.getElementById('coeSlideImg');
-  const captionEl = document.getElementById('coeSlideCaption');
-  const counterEl = document.getElementById('coeSlideCounter');
-  const dotsContainer = document.getElementById('coeSlideDots');
-  const prevBtn = document.getElementById('coeSlidePrev');
-  const nextBtn = document.getElementById('coeSlideNext');
-
-  let currentSlide = 0;
-
-  function showSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
-    const item = slides[currentSlide];
-    if (imgEl) {
-      imgEl.src = item.src;
-      imgEl.alt = item.caption;
-    }
-    if (captionEl) captionEl.textContent = item.caption;
-    if (counterEl) counterEl.textContent = `${currentSlide + 1} / ${slides.length}`;
-    if (dotsContainer) {
-      dotsContainer.querySelectorAll('.slide-pill-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === currentSlide);
-        btn.setAttribute('aria-selected', idx === currentSlide ? 'true' : 'false');
-      });
-    }
-  }
-
-  if (dotsContainer) {
-    dotsContainer.innerHTML = slides.map((s, idx) => `
-      <button type="button" class="slide-pill-btn ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" title="${s.caption}" data-slide-idx="${idx}">
-        ${s.label}
-      </button>
-    `).join('');
-
-    dotsContainer.querySelectorAll('.slide-pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-slide-idx') || '0', 10);
-        showSlide(idx);
-      });
-    });
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
-
-  // History of Biomechanics Video Track Switcher & 6-Act Chapter Seek
-  const video = document.getElementById('historyBiomechVideo');
-  const sourceEl = document.getElementById('historyBiomechSource');
-  const trackBtns = document.querySelectorAll('.track-switch-btn');
-  const chapterBtns = Array.from(document.querySelectorAll('#historyChapterPills .chapter-pill-btn'));
-
-  if (video) {
-    trackBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const newSrc = btn.getAttribute('data-video-src');
-        if (!newSrc || btn.classList.contains('active')) return;
-
-        const savedTime = video.currentTime || 0;
-        const wasPlaying = !video.paused && !video.ended;
-
-        trackBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        if (sourceEl) sourceEl.src = newSrc;
-        video.src = newSrc;
-        video.load();
-
-        const restorePlayback = () => {
-          try {
-            if (savedTime > 0 && (!video.duration || savedTime < video.duration)) {
-              video.currentTime = savedTime;
-            }
-          } catch (_) {}
-          if (wasPlaying) {
-            video.play().catch(() => {});
-          }
-        };
-
-        if (video.readyState >= 1) {
-          restorePlayback();
-        } else {
-          video.addEventListener('loadedmetadata', restorePlayback, { once: true });
-        }
-      });
-    });
-
-    chapterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetTime = parseFloat(btn.getAttribute('data-seek') || '0');
-        chapterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const seekAndPlay = () => {
-          try {
-            video.currentTime = targetTime;
-          } catch (_) {}
-          video.play().catch(() => {});
-        };
-
-        if (video.readyState >= 1) {
-          seekAndPlay();
-        } else {
-          video.addEventListener('loadedmetadata', seekAndPlay, { once: true });
-          video.load();
-        }
-      });
-    });
-
-    video.addEventListener('timeupdate', () => {
-      const t = video.currentTime || 0;
-      let activeIdx = 0;
-      chapterBtns.forEach((btn, idx) => {
-        const mark = parseFloat(btn.getAttribute('data-seek') || '0');
-        if (t >= mark - 0.15) {
-          activeIdx = idx;
-        }
-      });
-      chapterBtns.forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === activeIdx);
-      });
-    });
-  }
 }
 
 // Render Publications with Verified CV Links
@@ -360,7 +209,9 @@ function renderPublications(pubsObj) {
         </h4>
         <div style="display: flex; flex-direction: column; gap: 12px;">
           ${invitedTalks.map(t => {
-            const isInternal = (t.link || '').startsWith('#');
+            const itemLinks = Array.isArray(t.links) && t.links.length
+              ? t.links
+              : (t.link ? [{ label: t.linkLabel || 'View Resource', url: t.link, icon: (t.link || '').startsWith('#') ? 'bi-arrow-up-right-circle' : 'bi-box-arrow-up-right' }] : []);
             return `
               <div class="pub-item">
                 <span class="pub-number" style="color: var(--accent);"><i class="bi bi-easel2-fill"></i></span>
@@ -370,7 +221,13 @@ function renderPublications(pubsObj) {
                     ${t.date ? `<span class="pub-chip"><i class="bi bi-calendar-event"></i> ${t.date}</span>` : ''}
                     ${t.venue ? `<span class="pub-chip"><i class="bi bi-geo-alt"></i> ${t.venue}</span>` : ''}
                     ${t.badge ? `<span class="pub-chip" style="color:var(--primary); border-color:rgba(0, 45, 98, 0.25);"><i class="bi bi-award"></i> ${t.badge}</span>` : ''}
-                    ${t.link ? `<a href="${t.link}" ${isInternal ? '' : 'target="_blank" rel="noopener noreferrer"'} class="link-chip" style="font-size:0.78rem; font-weight:700; color:var(--primary); background:#FFFFFF; border-color:var(--primary);"><i class="bi ${isInternal ? 'bi-arrow-up-right-circle' : 'bi-box-arrow-up-right'}"></i> ${t.linkLabel || 'View Resource'}</a>` : ''}
+                    ${itemLinks.map(lnk => {
+                      const href = lnk.url || lnk.link || '#';
+                      const isInternal = href.startsWith('#');
+                      const label = lnk.label || lnk.linkLabel || lnk.title || 'View Resource';
+                      const icon = lnk.icon || (isInternal ? 'bi-arrow-up-right-circle' : 'bi-box-arrow-up-right');
+                      return `<a href="${href}" ${isInternal ? '' : 'target="_blank" rel="noopener noreferrer"'} class="link-chip" style="font-size:0.78rem; font-weight:700; color:var(--primary); background:#FFFFFF; border-color:var(--primary);"><i class="bi ${icon}"></i> ${label}</a>`;
+                    }).join('')}
                   </div>
                 </div>
               </div>
@@ -580,122 +437,14 @@ function filterPosters() {
   if (countEl) countEl.textContent = `${visibleCount} posters shown`;
 }
 
-// Modals Handling
-function initModals() {
-  document.querySelectorAll('.modal-close-btn, .modal-backdrop').forEach(el => {
-    el.addEventListener('click', (e) => {
-      if (e.target === el) {
-        closeModals();
-      }
-    });
-  });
-  
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModals();
-  });
-  
-  // Attach simulation preview listeners
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.preview-sim-btn');
-    if (btn) {
-      const url = btn.getAttribute('data-url');
-      const title = btn.getAttribute('data-title');
-      const repo = btn.getAttribute('data-repo');
-      openSimModal(url, title, repo);
-    }
-  });
-}
-
-function closeModals() {
-  document.querySelectorAll('.modal-backdrop').forEach(m => {
-    m.classList.remove('show');
-  });
-  const frame = document.getElementById('simModalFrame');
-  if (frame) frame.src = 'about:blank';
-}
-
-window.openPosterModal = function(posterId) {
-  const posters = window.EBL_DATA?.posters || [];
-  const poster = posters.find(p => p.id === posterId);
-  if (!poster) return;
-  
-  const modal = document.getElementById('posterModal');
-  const titleEl = document.getElementById('posterModalTitle');
-  const bodyEl = document.getElementById('posterModalBody');
-  const viewPdfBtn = document.getElementById('posterModalViewPdf');
-  const dlPdfBtn = document.getElementById('posterModalDownloadPdf');
-  
-  if (titleEl) titleEl.textContent = poster.title;
-  if (viewPdfBtn) viewPdfBtn.href = poster.pdf;
-  if (dlPdfBtn) dlPdfBtn.href = poster.pdf;
-  
-  if (bodyEl) {
-    bodyEl.innerHTML = `
-      <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start;">
-        <div style="background: #FFFFFF; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); border:1px solid var(--border-color); text-align: center; padding: 6px;">
-          <img src="${poster.thumbnail}" alt="${poster.title}" style="width: 100%; max-height: ${poster.id === 'poster-02' ? '750px' : '520px'}; object-fit: contain; display: block; background:#FFFFFF;" onerror="this.src='EBL_Research.png'">
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 14px;">
-          <div>
-            <span class="poster-category-badge" style="font-size: 0.8rem; padding: 4px 10px;">${poster.category}</span>
-            <span style="margin-left: 10px; font-weight: 700; color: var(--text-muted); font-size: 0.9rem;">${poster.year}</span>
-          </div>
-          <h4 style="font-size: 1.25rem; font-weight: 800; line-height: 1.3; color:var(--primary);">${poster.title}</h4>
-          <p style="font-size: 0.88rem; color: var(--text-muted);"><strong>Investigators:</strong> ${poster.authors}</p>
-          <p style="font-size: 0.88rem; color: var(--text-muted);"><strong>Faculty Advisor:</strong> ${poster.advisors}</p>
-          <p style="font-size: 0.88rem; color: var(--accent); font-weight: 600;"><strong>Venue / Forum:</strong> ${poster.venue}</p>
-          <div style="background: var(--bg-alt); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); font-size: 0.88rem; line-height: 1.6;">
-            <strong>Abstract / Summary:</strong><br>
-            ${poster.description}
-          </div>
-          <div style="display: flex; gap: 10px; margin-top: 10px;">
-            <a href="${poster.pdf}" target="_blank" class="btn btn-primary btn-sm" style="flex:1;">
-              <i class="bi bi-box-arrow-up-right"></i> Open High-Res PDF
-            </a>
-            <a href="${poster.pdf}" download class="btn btn-accent btn-sm" style="flex:1;">
-              <i class="bi bi-download"></i> Download Poster
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-  
-  if (modal) modal.classList.add('show');
-};
-
-function openSimModal(url, title, repo) {
-  const modal = document.getElementById('simModal');
-  const titleEl = document.getElementById('simModalTitle');
-  const frame = document.getElementById('simModalFrame');
-  const launchBtn = document.getElementById('simModalLaunch');
-  const repoBtn = document.getElementById('simModalRepo');
-  const bgVideo = document.getElementById('historyBiomechVideo');
-  
-  if (bgVideo && !bgVideo.paused) {
-    bgVideo.pause();
-  }
-  
-  if (titleEl) titleEl.textContent = title;
-  if (frame) frame.src = url;
-  if (launchBtn) launchBtn.href = url;
-  if (repoBtn) {
-    if (!repo) {
-      repoBtn.style.display = 'none';
-      repoBtn.removeAttribute('href');
-    } else {
-      repoBtn.style.display = 'inline-flex';
-      repoBtn.href = repo;
-    }
-  }
-  
-  if (modal) modal.classList.add('show');
-}
-
 // Navigation & Smooth Scroll
 function initNavigation() {
   const navLinksList = document.querySelectorAll('.nav-links .nav-item a');
   const sections = document.querySelectorAll('section[id]');
+  const sectionToNavMap = {
+    courses: 'pillars',
+    publications: 'facilities'
+  };
   
   window.addEventListener('scroll', () => {
     let current = '';
@@ -709,9 +458,11 @@ function initNavigation() {
       }
     });
     
+    const activeNavId = sectionToNavMap[current] || current;
+    
     navLinksList.forEach(link => {
       link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
+      if (link.getAttribute('href') === `#${activeNavId}`) {
         link.classList.add('active');
       }
     });
